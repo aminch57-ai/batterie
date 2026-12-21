@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>MOBILEKTRO Monitor • MLB-1280D-NT</title>
+  <title>LiFePO4 Batterie-Monitor & Statistik</title>
 
   <!-- Inline SVG App-Icon für den Android-Startbildschirm -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b131e'/%3E%3Crect x='14' y='18' width='36' height='28' rx='6' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Crect x='22' y='12' width='8' height='6' rx='2' fill='%2310b981'/%3E%3Crect x='34' y='12' width='8' height='6' rx='2' fill='%2310b981'/%3E%3Cpath d='M34 23L25 34h7l-2 9 9-11h-7l2-9z' fill='%2334d399'/%3E%3C/svg%3E" />
@@ -53,7 +53,6 @@
     .bar-transition {
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Dezentere Scrollbar für Diagnose-Log */
     .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 34, 0.5); border-radius: 999px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 999px; }
@@ -64,10 +63,9 @@
   <!-- ===================================================================== -->
   <!-- KOPFZEILE (App-Bar mit Status & Bluetooth-Verbinden-Knopf)            -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-obsidian/85 border-b border-slate-800/80 px-4 py-3">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-obsidian/85 border-b border-slate-800/80 px-3.5 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Logo -->
         <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="7" width="18" height="10" rx="2.5"></rect>
@@ -78,18 +76,17 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 id="headerDeviceName" class="text-sm font-bold tracking-tight text-white truncate">G-12V80AH-0819</h1>
-            <span id="modeBadge" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700">Getrennt</span>
+            <span id="modeBadge" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 shrink-0">Getrennt</span>
           </div>
-          <p id="headerSub" class="text-[11px] text-slate-400 truncate">MOBILEKTRO MLB-1280D-NT • 80 Ah</p>
+          <p id="headerSub" class="text-[11px] text-slate-400 truncate">12,8 V LiFePO4 • 80 Ah (1024 Wh)</p>
         </div>
       </div>
 
-      <!-- Verbinden / Trennen Button -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btnDemo" onclick="toggleDemoMode()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 active:scale-95 transition">
           Demo
         </button>
-        <button id="btnConnect" onclick="handleConnectClick()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition">
+        <button id="btnConnect" onclick="handleConnectClick()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
           </svg>
@@ -100,16 +97,16 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- HAUPTINHALT (Scrollbarer Bereich über der unteren Navigationsleiste)  -->
+  <!-- HAUPTINHALT                                                           -->
   <!-- ===================================================================== -->
   <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-28 space-y-4">
 
-    <!-- Hinweis-Banner für Demo-Steuerung (nur im Demo-Modus sichtbar) -->
+    <!-- Hinweis-Banner für Demo-Steuerung -->
     <div id="demoControls" class="hidden glass-card rounded-2xl p-3 border-sky-500/30 bg-sky-950/20">
       <div class="flex items-center justify-between gap-2 mb-2">
         <span class="text-xs font-semibold text-sky-300 flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Demo-Simulation aktiv (zum Testen)
+          Demo-Simulation aktiv (inkl. Beispiel-Statistik)
         </span>
         <button onclick="toggleDemoMode()" class="text-[11px] text-slate-400 hover:text-white underline">Beenden</button>
       </div>
@@ -126,7 +123,7 @@
       </div>
     </div>
 
-    <!-- Banner für Offline-Differenz (erscheint wenn seit letzter Verbindung Wh geändert wurden) -->
+    <!-- Banner für Offline-Differenz -->
     <div id="offlineDiffBanner" class="hidden glass-card rounded-2xl p-3.5 border-amber-500/30 bg-amber-950/20">
       <div class="flex items-start justify-between gap-3">
         <div>
@@ -137,7 +134,7 @@
       </div>
       <div class="flex gap-2 mt-2.5">
         <button onclick="applyOfflineDiff()" class="flex-1 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs active:scale-95 transition">
-          Zum Stromzähler addieren
+          Für heute &amp; Zähler buchen
         </button>
         <button onclick="dismissOfflineDiff()" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs">
           Ignorieren
@@ -157,13 +154,12 @@
             <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Ladezustand (SOC)</span>
             <div class="flex items-center gap-2 mt-0.5">
               <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-              <span id="statusLabel" class="text-sm font-bold text-slate-200">Standby / Warte auf Daten</span>
+              <span id="statusLabel" class="text-sm font-bold text-slate-200">Getrennt</span>
             </div>
           </div>
           <span id="lastUpdateText" class="text-[11px] text-slate-500 font-medium">--:--:--</span>
         </div>
 
-        <!-- Ring-Anzeige + Energie-Details -->
         <div class="flex items-center justify-between gap-4 my-2">
           <!-- SVG Kreis-Gauge -->
           <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
@@ -187,35 +183,35 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-2.5">
-                <div class="text-[10px] text-slate-400 font-medium">Gespeichert</div>
-                <div id="storedWhValue" class="text-sm font-bold text-slate-100 mt-0.5">-- Wh</div>
+              <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-2.5 min-w-0">
+                <div class="text-[10px] text-slate-400 font-medium truncate">Energie</div>
+                <div id="storedWhValue" class="text-sm font-bold text-slate-100 mt-0.5 truncate">-- Wh</div>
               </div>
-              <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-2.5">
-                <div class="text-[10px] text-slate-400 font-medium">Restzeit</div>
-                <div id="runtimeValue" class="text-sm font-bold text-slate-100 mt-0.5">--</div>
+              <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-2.5 min-w-0">
+                <div id="runtimeLabel" class="text-[10px] text-slate-400 font-medium truncate">Restzeit</div>
+                <div id="runtimeValue" class="text-sm font-bold text-slate-100 mt-0.5 truncate">--</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Status-Chips: MOSFETs, Balancer, Heizung -->
+        <!-- Status-Chips: Aktivität (Laden/Entladen), Balancer & Heizung -->
         <div class="grid grid-cols-4 gap-1.5 mt-4 pt-3.5 border-t border-slate-800/80">
           <div id="chipChargeFet" class="rounded-xl py-2 px-1.5 text-center bg-slate-900/80 border border-slate-800">
             <div class="text-[10px] text-slate-400">Laden</div>
-            <div class="text-[11px] font-bold text-slate-300 mt-0.5" id="chipChargeFetVal">--</div>
+            <div class="text-[11px] font-bold text-slate-400 mt-0.5" id="chipChargeFetVal">Aus</div>
           </div>
           <div id="chipDischargeFet" class="rounded-xl py-2 px-1.5 text-center bg-slate-900/80 border border-slate-800">
             <div class="text-[10px] text-slate-400">Entladen</div>
-            <div class="text-[11px] font-bold text-slate-300 mt-0.5" id="chipDischargeFetVal">--</div>
+            <div class="text-[11px] font-bold text-slate-400 mt-0.5" id="chipDischargeFetVal">Aus</div>
           </div>
           <div id="chipBalancer" class="rounded-xl py-2 px-1.5 text-center bg-slate-900/80 border border-slate-800">
             <div class="text-[10px] text-slate-400">Balancer</div>
-            <div class="text-[11px] font-bold text-slate-300 mt-0.5" id="chipBalancerVal">Aus</div>
+            <div class="text-[11px] font-bold text-slate-400 mt-0.5" id="chipBalancerVal">Aus</div>
           </div>
           <div id="chipHeater" class="rounded-xl py-2 px-1.5 text-center bg-slate-900/80 border border-slate-800">
             <div class="text-[10px] text-slate-400">Heizung</div>
-            <div class="text-[11px] font-bold text-slate-300 mt-0.5" id="chipHeaterVal">Aus</div>
+            <div class="text-[11px] font-bold text-slate-400 mt-0.5" id="chipHeaterVal">Aus</div>
           </div>
         </div>
       </div>
@@ -237,16 +233,16 @@
             <span class="text-sky-400">⇄</span>
           </div>
           <div id="currentValue" class="text-2xl font-extrabold text-white mt-1.5">-- A</div>
-          <div id="currentHint" class="text-[11px] text-slate-400 mt-0.5">Max. 80 A Dauer</div>
+          <div id="currentHint" class="text-[11px] text-slate-400 mt-0.5">0,00 C • Max. 80 A</div>
         </div>
 
         <div class="glass-card rounded-2xl p-4">
           <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
-            <span>Temperatur</span>
+            <span>Temperatur (Ø)</span>
             <span class="text-amber-400">🌡️</span>
           </div>
           <div id="tempValue" class="text-2xl font-extrabold text-white mt-1.5">-- °C</div>
-          <div id="tempHint" class="text-[11px] text-slate-400 mt-0.5">Heizung ab &lt; 0 °C</div>
+          <div id="tempHint" class="text-[11px] text-slate-400 mt-0.5">4 Sensoren im BMS</div>
         </div>
 
         <div class="glass-card rounded-2xl p-4">
@@ -255,31 +251,31 @@
             <span class="text-purple-400">↻</span>
           </div>
           <div id="cyclesValue" class="text-2xl font-extrabold text-white mt-1.5">--</div>
-          <div id="healthHint" class="text-[11px] text-emerald-400 mt-0.5">Zustand: Gut</div>
+          <div id="healthHint" class="text-[11px] text-emerald-400 mt-0.5">Zustand: Perfekt</div>
         </div>
       </div>
 
-      <!-- Schnell-Blick auf den Stromzähler -->
-      <div onclick="switchTab('meter')" class="glass-card rounded-2xl p-4 cursor-pointer active:scale-[0.99] transition border-emerald-500/20">
+      <!-- Schnell-Blick auf Heute (Tippen öffnet Statistik) -->
+      <div onclick="switchTab('stats')" class="glass-card rounded-2xl p-4 cursor-pointer active:scale-[0.99] transition border-emerald-500/20">
         <div class="flex items-center justify-between mb-2.5">
           <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-            📊 Trip-Stromzähler (Tippen für Details)
+            📅 Heute (Statistik öffnen)
           </span>
-          <span class="text-[11px] text-emerald-400 font-semibold">Öffnen →</span>
+          <span class="text-[11px] text-emerald-400 font-semibold">Woche / Monat / Jahr →</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-2.5">
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Rein (Geladen)</div>
-            <div id="miniChargeWh" class="text-lg font-extrabold text-emerald-400 mt-0.5">0,0 Wh</div>
+            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">Heute geladen</div>
+            <div id="dashTodayChargeWh" class="text-lg font-extrabold text-emerald-400 mt-0.5">0,0 Wh</div>
           </div>
           <div class="rounded-xl bg-amber-500/10 border border-amber-500/20 p-2.5">
-            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Raus (Verbraucht)</div>
-            <div id="miniDischargeWh" class="text-lg font-extrabold text-amber-400 mt-0.5">0,0 Wh</div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Heute verbraucht</div>
+            <div id="dashTodayDischargeWh" class="text-lg font-extrabold text-amber-400 mt-0.5">0,0 Wh</div>
           </div>
         </div>
       </div>
 
-      <!-- Live-Leistungsverlauf (Responsives Canvas-Diagramm) -->
+      <!-- Live-Leistungsverlauf -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-slate-200">Live-Verlauf (Watt)</span>
@@ -293,18 +289,18 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: ZELLEN (4S Zellspannungen & Batterie-Datenblatt)             -->
+    <!-- TAB 2: ZELLEN & ALLE BMS-WERTE                                      -->
     <!-- =================================================================== -->
     <section id="tab-cells" class="hidden space-y-4">
 
-      <!-- Zelldifferenz-Zusammenfassung -->
+      <!-- 4S Zell-Balance -->
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
             <h2 class="text-sm font-bold text-white">4S Zell-Balance</h2>
-            <p class="text-[11px] text-slate-400">Zeigt, wie gleichmäßig deine 4 LiFePO4-Zellen sind</p>
+            <p class="text-[11px] text-slate-400">Einzelspannungen &amp; aktiver Balancer pro Zelle</p>
           </div>
-          <span id="deltaBadge" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span id="deltaBadge" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
             Δ -- mV
           </span>
         </div>
@@ -324,52 +320,124 @@
           </div>
         </div>
 
-        <!-- 4 Einzelzellen-Balken -->
-        <div id="cellsContainer" class="space-y-3">
-          <!-- Wird per JS gerendert -->
-        </div>
+        <div id="cellsContainer" class="space-y-3"></div>
 
         <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
-          <span>Gesamt (Summe der Zellen):</span>
+          <span>Gesamt (Summe) / Ø Zelle:</span>
           <span id="cellSumVal" class="font-bold text-slate-200">-- V</span>
         </div>
       </div>
 
-      <!-- Datenblatt-Referenz direkt in der App -->
+      <!-- Alle 4 Temperatursensoren direkt aus dem BMS -->
       <div class="glass-card rounded-2xl p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">Grenzwerte deiner MLB-1280D-NT</h3>
-        <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Alle 4 Temperatursensoren</h3>
+            <p class="text-[11px] text-slate-400">Einzelne NTC-Fühler im Batteriepack &amp; BMS</p>
+          </div>
+          <span id="tempSpreadBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">Δ -- °C</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center" id="tempSensorsGrid">
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">Sensor 1</div>
+            <div id="tempS1" class="text-sm font-extrabold text-white mt-1">-- °C</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">Sensor 2</div>
+            <div id="tempS2" class="text-sm font-extrabold text-white mt-1">-- °C</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">Sensor 3</div>
+            <div id="tempS3" class="text-sm font-extrabold text-white mt-1">-- °C</div>
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-slate-800 p-2.5">
+            <div class="text-[10px] text-slate-400">Sensor 4</div>
+            <div id="tempS4" class="text-sm font-extrabold text-white mt-1">-- °C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Erweiterte BMS-Parameter (Alles was dein BMS liefert) -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-white">Erweiterte BMS-Werte</h3>
+          <span id="bmsAlarmBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Alles OK</span>
+        </div>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Restkapazität (aktuell)</span>
+            <span id="bmsRemCapVal" class="font-semibold text-white text-right">-- Ah (-- Wh)</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Echte Voll-Kapazität</span>
+            <span id="bmsFullCapVal" class="font-semibold text-emerald-400 text-right">-- Ah</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Nennkapazität (Werksangabe)</span>
+            <span id="bmsDesignCapVal" class="font-semibold text-white text-right">80,0 Ah</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Gesundheit (SOH)</span>
+            <span id="bmsSohVal" class="font-semibold text-emerald-400 text-right">-- %</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Ladestrom / Entladestrom</span>
+            <span id="bmsSplitCurrVal" class="font-semibold text-white text-right">0,00 A / 0,00 A</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">BMS-Restlaufzeit (Standby/Last)</span>
+            <span id="bmsRawRuntimeVal" class="font-semibold text-white text-right">--</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Hardware-Schalter (MOSFET)</span>
+            <span id="bmsFetDetailVal" class="font-semibold text-slate-200 text-right">--</span>
+          </div>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Schutz- &amp; Fehlermeldungen</span>
+            <span id="bmsFaultDetailVal" class="font-semibold text-emerald-400 text-right">Keine Fehler (0x0000)</span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">Sitzungs-Spitzen (Laden / Last)</span>
+            <span id="sessionPeaksVal" class="font-semibold text-slate-200 text-right">0 W / 0 W</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datenblatt-Referenz -->
+      <div class="glass-card rounded-2xl p-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">Grenzwerte deiner 12V 80Ah LiFePO4</h3>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Nennenergie</span>
-            <span class="font-semibold text-white">1024 Wh / 80 Ah</span>
+            <span class="font-semibold text-white text-right">1024 Wh / 80 Ah</span>
           </div>
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Ladespannung</span>
-            <span class="font-semibold text-white">14,2 – 14,6 V</span>
+            <span class="font-semibold text-white text-right">14,2 – 14,6 V</span>
           </div>
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Balancing ab</span>
-            <span class="font-semibold text-white">14,4 V</span>
+            <span class="font-semibold text-white text-right">14,4 V</span>
           </div>
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Max. Ladestrom</span>
-            <span class="font-semibold text-white">80 A (empf. 5-40 A)</span>
+            <span class="font-semibold text-white text-right">80 A (empf. 5–40 A)</span>
           </div>
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Max. Entladen</span>
-            <span class="font-semibold text-white">80 A (Peak 100 A)</span>
+            <span class="font-semibold text-white text-right">80 A (Peak 100 A / 6 Min.)</span>
           </div>
-          <div class="flex justify-between border-b border-slate-800/70 pb-1.5">
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
             <span class="text-slate-400">Unterspannung</span>
-            <span class="font-semibold text-white">11,0 V (BMS 10,0 V)</span>
+            <span class="font-semibold text-white text-right">11,0 V (BMS 10,0 V)</span>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Ladetemp.</span>
-            <span class="font-semibold text-white">0–45 °C (Heiz. -30 °C)</span>
+          <div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5">
+            <span class="text-slate-400">Ladetemperatur</span>
+            <span class="font-semibold text-white text-right">0–45 °C (Heizung bis -30 °C)</span>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Hochtemp-Stopp</span>
-            <span class="font-semibold text-white">80 °C</span>
+          <div class="flex justify-between gap-3">
+            <span class="text-slate-400">Hochtemperatur-Stopp</span>
+            <span class="font-semibold text-white text-right">80 °C (Reconnect 50 °C)</span>
           </div>
         </div>
       </div>
@@ -377,31 +445,29 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: STROMZÄHLER (Wattstunden Rein / Raus & Lebenszeit-Rechner)   -->
+    <!-- TAB 3: STROMZÄHLER (Trip, Gesamt & Lebenszeit)                      -->
     <!-- =================================================================== -->
     <section id="tab-meter" class="hidden space-y-4">
 
-      <!-- Karte 1: Aktueller Trip-Zähler -->
+      <!-- Trip-Zähler -->
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
             <h2 class="text-sm font-bold text-white">Trip-Stromzähler (Live)</h2>
             <p class="text-[11px] text-slate-400">Zählt jede Sekunde bei aktiver Verbindung</p>
           </div>
-          <span id="meterActiveBadge" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-800 text-slate-400">
+          <span id="meterActiveBadge" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-800 text-slate-400 shrink-0">
             Pausiert
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-3 my-3">
-          <!-- Geladen -->
           <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5">
             <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-300">⬇ Rein (Geladen)</div>
             <div id="tripChargeWh" class="text-2xl font-extrabold text-emerald-400 mt-1">0,0 Wh</div>
             <div id="tripChargeAh" class="text-xs text-emerald-200/80 mt-0.5">0,00 Ah</div>
           </div>
 
-          <!-- Entladen -->
           <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-3.5">
             <div class="text-[10px] uppercase tracking-wider font-bold text-amber-300">⬆ Raus (Verbraucht)</div>
             <div id="tripDischargeWh" class="text-2xl font-extrabold text-amber-400 mt-1">0,0 Wh</div>
@@ -409,19 +475,17 @@
           </div>
         </div>
 
-        <!-- Netto & Messzeit -->
         <div class="grid grid-cols-2 gap-3 mb-4">
-          <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3 flex justify-between items-center">
-            <span class="text-xs text-slate-400">Netto-Bilanz</span>
-            <span id="tripNetWh" class="text-sm font-bold text-white">0,0 Wh</span>
+          <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3 flex justify-between items-center gap-2">
+            <span class="text-xs text-slate-400">Netto</span>
+            <span id="tripNetWh" class="text-sm font-bold text-white truncate">0,0 Wh</span>
           </div>
-          <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3 flex justify-between items-center">
+          <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3 flex justify-between items-center gap-2">
             <span class="text-xs text-slate-400">Messzeit</span>
-            <span id="tripDuration" class="text-sm font-bold text-white">00:00:00</span>
+            <span id="tripDuration" class="text-sm font-bold text-white font-mono">00:00:00</span>
           </div>
         </div>
 
-        <!-- Zähler-Steuerung -->
         <div class="flex gap-2">
           <button id="btnWakeLock" onclick="toggleWakeLock()" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 active:scale-95 transition">
             🔆 Display wach halten: Aus
@@ -432,12 +496,12 @@
         </div>
       </div>
 
-      <!-- Karte 2: Dauerhafter Gesamt-Zähler auf dem Handy -->
+      <!-- Dauerhafter Gesamt-Zähler -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
             <h3 class="text-sm font-bold text-white">Gesamt-Zähler (Handy-Speicher)</h3>
-            <p class="text-[11px] text-slate-400">Bleibt auch nach dem Schließen der App gespeichert</p>
+            <p class="text-[11px] text-slate-400">Bleibt dauerhaft auf deinem Xiaomi 14T gespeichert</p>
           </div>
           <button onclick="askResetTotal()" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold px-2 py-1 rounded-lg bg-rose-500/10">
             Reset
@@ -458,40 +522,158 @@
         </div>
       </div>
 
-      <!-- Karte 3: Lebenszeit-Durchsatz direkt aus dem BMS (Zyklenzähler) -->
+      <!-- Lebenszeit-Durchsatz aus BMS-Zyklen -->
       <div class="glass-card rounded-2xl p-4 border-purple-500/25">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-bold text-white">Batterie-Lebenszeit (aus BMS)</h3>
-          <span class="text-[11px] font-bold text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded-lg" id="lifetimeCyclesBadge">595 Zyklen</span>
+          <span class="text-[11px] font-bold text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded-lg" id="lifetimeCyclesBadge">-- Zyklen</span>
         </div>
         <p class="text-[11px] text-slate-400 mb-3">
-          Berechnet aus den gespeicherten Vollzyklen deiner Batterie (1 Zyklus = 1024 Wh rein &amp; raus):
+          Berechnet aus den Vollzyklen im BMS (1 Zyklus = 1024 Wh rein &amp; raus):
         </p>
-        <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3.5 flex items-center justify-between">
+        <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-3.5 flex items-center justify-between gap-2">
           <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bisheriger Gesamt-Durchsatz</div>
-            <div id="lifetimeKwhVal" class="text-xl font-extrabold text-purple-300 mt-0.5">~ 609,3 kWh</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Durchsatz</div>
+            <div id="lifetimeKwhVal" class="text-xl font-extrabold text-purple-300 mt-0.5">-- kWh</div>
           </div>
           <div class="text-right">
             <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Rest-Lebensdauer</div>
-            <div id="lifetimeRemainVal" class="text-sm font-bold text-emerald-400 mt-0.5">~ 80 % (bei 3000 Zyklen)</div>
+            <div id="lifetimeRemainVal" class="text-sm font-bold text-emerald-400 mt-0.5">-- % (3000 Zyklen)</div>
           </div>
         </div>
-      </div>
-
-      <!-- Ehrlicher Hinweis zur Bluetooth-Messung -->
-      <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-3.5 text-xs text-slate-400 leading-relaxed">
-        <strong class="text-slate-200">💡 Gut zu wissen:</strong> Der Live-Stromzähler misst extrem genau, solange dein Xiaomi 14T mit der Batterie verbunden ist. Wenn dein Handy getrennt ist, erkennt die App beim nächsten Verbinden automatisch die geänderte Restkapazität (Wh) und fragt dich, ob du die Differenz dazurechnen möchtest.
       </div>
 
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: DIAGNOSE, EINSTELLUNGEN & KURZ-ANLEITUNG                     -->
+    <!-- TAB 4: STATISTIK (Woche Mo–So, Monat & Jahr)                        -->
+    <!-- =================================================================== -->
+    <section id="tab-stats" class="hidden space-y-4">
+
+      <!-- Demo-Hinweis in der Statistik -->
+      <div id="statsDemoHint" class="hidden rounded-2xl bg-sky-500/10 border border-sky-500/30 px-3.5 py-2.5 text-[11px] text-sky-300 flex items-center justify-between gap-2">
+        <span>📊 Du siehst gerade <strong>Demo-Beispieldaten</strong>. Deine echten Daten bleiben unberührt.</span>
+      </div>
+
+      <!-- Umschalter: Woche / Monat / Jahr -->
+      <div class="glass-card rounded-3xl p-4 space-y-3.5">
+        <div class="grid grid-cols-3 gap-1.5 bg-obsidian p-1 rounded-2xl border border-slate-800">
+          <button onclick="setStatsView('week')" id="statsBtnWeek" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
+            Woche (Mo–So)
+          </button>
+          <button onclick="setStatsView('month')" id="statsBtnMonth" class="py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+            Monat
+          </button>
+          <button onclick="setStatsView('year')" id="statsBtnYear" class="py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+            Jahr
+          </button>
+        </div>
+
+        <!-- Zeitraum-Navigation (Vor / Zurück / Heute) -->
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="shiftStatsPeriod(-1)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center active:scale-95 transition">
+            ◀
+          </button>
+          <div class="text-center min-w-0">
+            <div id="statsPeriodTitle" class="text-sm font-bold text-white truncate">Diese Woche</div>
+            <div id="statsPeriodSub" class="text-[11px] text-slate-400 truncate">--</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="resetStatsPeriod()" class="px-2.5 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-emerald-400 active:scale-95 transition">
+              Heute
+            </button>
+            <button onclick="shiftStatsPeriod(1)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center active:scale-95 transition">
+              ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Summen-Karten für den gewählten Zeitraum -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-2.5 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-300">Geladen</div>
+            <div id="statsSumCharge" class="text-sm font-extrabold text-emerald-400 mt-0.5">0 Wh</div>
+          </div>
+          <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-2.5 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-300">Verbraucht</div>
+            <div id="statsSumDischarge" class="text-sm font-extrabold text-amber-400 mt-0.5">0 Wh</div>
+          </div>
+          <div class="rounded-2xl bg-obsidian/80 border border-slate-800 p-2.5 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Bilanz</div>
+            <div id="statsSumNet" class="text-sm font-extrabold text-white mt-0.5">0 Wh</div>
+          </div>
+        </div>
+
+        <!-- Legende + Balkendiagramm -->
+        <div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5 px-1">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span> Geladen (Rein)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Verbraucht (Raus)</span>
+            </div>
+            <span id="statsUnitHint">in Wh</span>
+          </div>
+          <div class="w-full h-48 relative">
+            <canvas id="statsChart" class="w-full h-full block rounded-2xl"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail-Tabelle zum gewählten Zeitraum -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="statsTableTitle" class="text-sm font-bold text-white">Tagesübersicht (Mo – So)</h3>
+          <span id="statsAvgBadge" class="text-[11px] text-slate-400">Ø -- Wh/Tag</span>
+        </div>
+        <div id="statsListContainer" class="space-y-2 max-h-72 overflow-y-auto custom-scroll pr-0.5">
+          <!-- Wird per JS gerendert -->
+        </div>
+      </div>
+
+      <!-- Manueller Nachtrag & Datensicherung -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Wert manuell nachtragen</h3>
+            <p class="text-[11px] text-slate-400">Falls das Handy mal nicht verbunden war</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="manualDate" class="block text-[10px] text-slate-400 mb-1">Datum</label>
+            <input id="manualDate" type="date" class="w-full bg-obsidian border border-slate-700 rounded-xl px-2 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="manualCharge" class="block text-[10px] text-emerald-300 mb-1">+ Geladen (Wh)</label>
+            <input id="manualCharge" type="number" min="0" step="1" placeholder="0" class="w-full bg-obsidian border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="manualDischarge" class="block text-[10px] text-amber-300 mb-1">+ Verbr. (Wh)</label>
+            <input id="manualDischarge" type="number" min="0" step="1" placeholder="0" class="w-full bg-obsidian border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="addManualStatEntry()" class="flex-1 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold active:scale-95 transition">
+            Zur Statistik hinzufügen
+          </button>
+          <button onclick="exportStatsBackup()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold active:scale-95 transition">
+            Backup kopieren
+          </button>
+        </div>
+      </div>
+
+      <!-- Erklärung zur Speicherung -->
+      <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-3.5 text-xs text-slate-400 leading-relaxed">
+        <strong class="text-slate-200">ℹ️ So entsteht deine Statistik:</strong> Das BMS speichert selbst keine Tagesdaten. Deshalb protokolliert diese App alle geladenen und verbrauchten Wattstunden direkt auf deinem Handy – live bei Bluetooth-Verbindung sowie automatisch über die Offline-Differenz beim nächsten Verbinden.
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: DIAGNOSE & EINSTELLUNGEN                                     -->
     <!-- =================================================================== -->
     <section id="tab-diag" class="hidden space-y-4">
 
-      <!-- Protokoll- & Abfrage-Einstellungen -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-white">Bluetooth-Einstellungen</h2>
 
@@ -520,22 +702,22 @@
             <span id="diagProtocol" class="font-semibold text-emerald-400">Noch nicht verbunden</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-400">Empfangene Pakete:</span>
-            <span id="diagPackets" class="font-semibold text-slate-200">0</span>
+            <span class="text-slate-400">Pakete / Prüfsumme:</span>
+            <span id="diagPackets" class="font-semibold text-slate-200">0 (--%)</span>
           </div>
           <div class="flex justify-between">
             <span class="text-slate-400">Service / UUID:</span>
-            <span id="diagUuid" class="font-mono text-[10px] text-slate-300 truncate max-w-[190px]">--</span>
+            <span id="diagUuid" class="font-mono text-[10px] text-slate-300 truncate max-w-[180px]">--</span>
           </div>
         </div>
       </div>
 
-      <!-- Rohdaten-Log (Wichtig falls Feintuning nötig ist) -->
+      <!-- Rohdaten-Log -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between mb-2">
           <div>
             <h3 class="text-sm font-bold text-white">BLE Rohdaten-Protokoll</h3>
-            <p class="text-[11px] text-slate-400">Falls ein Wert nicht stimmt, kopiere dieses Log in den Chat</p>
+            <p class="text-[11px] text-slate-400">Live-Datenpakete direkt vom BMS</p>
           </div>
           <div class="flex gap-1.5">
             <button onclick="copyDiagLog()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs active:scale-95 transition">
@@ -546,7 +728,7 @@
             </button>
           </div>
         </div>
-        <pre id="diagLog" class="custom-scroll bg-obsidian border border-slate-800 rounded-xl p-3 text-[10px] leading-relaxed font-mono text-emerald-300/90 h-48 overflow-y-auto whitespace-pre-wrap break-all">Bereit. Tippe oben auf "Verbinden" (oder "Demo" zum Testen)...</pre>
+        <pre id="diagLog" class="custom-scroll bg-obsidian border border-slate-800 rounded-xl p-3 text-[10px] leading-relaxed font-mono text-emerald-300/90 h-44 overflow-y-auto whitespace-pre-wrap break-all">Bereit. Tippe oben auf "Verbinden" (oder "Demo" zum Testen)...</pre>
       </div>
 
       <!-- Checkliste fürs Xiaomi 14T -->
@@ -554,9 +736,9 @@
         <h3 class="text-sm font-bold text-white">Checkliste für Xiaomi 14T (Android)</h3>
         <ul class="space-y-1.5 list-disc list-inside text-slate-400">
           <li>Öffne diese Seite in <strong class="text-slate-200">Google Chrome</strong> (nicht im Mi-Browser).</li>
-          <li>Schalte <strong class="text-slate-200">Bluetooth UND Standort (GPS)</strong> ein – Android verlangt GPS für Bluetooth-Suche.</li>
-          <li>Schließe die alte <strong class="text-slate-200">MOBILEKTRO-App komplett</strong>, weil eine Batterie meist nur 1 Handy gleichzeitig zulässt.</li>
-          <li>Tipp: In Chrome oben rechts auf <strong class="text-slate-200">⋮ → Zum Startbildschirm hinzufügen</strong> tippen für ein echtes App-Icon!</li>
+          <li>Schalte <strong class="text-slate-200">Bluetooth UND Standort (GPS)</strong> ein.</li>
+          <li>Schließe die alte <strong class="text-slate-200">Hersteller-App komplett</strong>, damit die Batterie frei ist.</li>
+          <li>Deine Daten bleiben zu 100 % lokal auf deinem Handy – nichts wird ins Internet gesendet.</li>
         </ul>
       </div>
 
@@ -565,10 +747,10 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- UNTERE NAVIGATIONSLEISTE (Wie eine echte Android-App)                 -->
+  <!-- UNTERE NAVIGATIONSLEISTE (5 kompakte Android-Tabs)                    -->
   <!-- ===================================================================== -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl bg-obsidian/92 border-t border-slate-800/90 px-2 pb-2 pt-1.5">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+  <nav class="fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl bg-obsidian/92 border-t border-slate-800/90 px-1.5 pb-2 pt-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-0.5">
       <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-emerald-400 bg-emerald-500/10 transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
@@ -603,6 +785,15 @@
         <span class="text-[10px] font-semibold mt-1">Zähler</span>
       </button>
 
+      <button onclick="switchTab('stats')" id="nav-stats" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span class="text-[10px] font-semibold mt-1">Statistik</span>
+      </button>
+
       <button onclick="switchTab('diag')" id="nav-diag" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-slate-200 transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="4 17 10 11 4 5"></polyline>
@@ -614,7 +805,7 @@
   </nav>
 
   <!-- ===================================================================== -->
-  <!-- TOAST-MELDUNG & EIGENES BESTÄTIGUNGS-MODAL (Kein alert/confirm!)      -->
+  <!-- TOAST & BESTÄTIGUNGS-MODAL                                            -->
   <!-- ===================================================================== -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-semibold text-white shadow-2xl">
   </div>
@@ -631,11 +822,11 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: BLE-ENGINE, PROTOKOLL-PARSER, STROMZÄHLER & DIAGRAMM      -->
+  <!-- JAVASCRIPT: BLE-ENGINE, VOLLSTÄNDIGER BMS-PARSER, ZÄHLER & STATISTIK  -->
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. KONSTANTEN & SPEICHER-ZUSTAND DER BATTERIE (MOBILEKTRO MLB-1280D-NT)
+    // 1. KONSTANTEN & ZUSTAND
     // -----------------------------------------------------------------------
     const BATTERY_SPEC = {
       name: 'G-12V80AH-0819',
@@ -645,51 +836,76 @@
       expectedLifespanCycles: 3000
     };
 
-    // Bekannte Bluetooth-Services für E&J Technology, JBD/Xiaoxiang & UART BMS
     const BLE_SERVICES = [
-      '6e400001-b5a3-f393-e0a9-e50e24dcca9e', // Nordic UART (E&J Technology / Supervolt v1)
-      '6e40fff0-b5a3-f393-e0a9-e50e24dcca9e', // Minew UART (E&J / Meritsun / Chins)
+      '6e400001-b5a3-f393-e0a9-e50e24dcca9e', // Nordic UART (E&J Technology)
+      '6e40fff0-b5a3-f393-e0a9-e50e24dcca9e', // Minew UART (E&J)
       '0000ff00-0000-1000-8000-00805f9b34fb', // JBD / Xiaoxiang BMS
-      '0000ffe0-0000-1000-8000-00805f9b34fb', // HM-10 Generic UART
-      '0000fff0-0000-1000-8000-00805f9b34fb'  // Generic BMS Service
+      '0000ffe0-0000-1000-8000-00805f9b34fb', // Generic UART
+      '0000fff0-0000-1000-8000-00805f9b34fb'  // Generic BMS
     ];
 
-    const STORAGE_KEY = 'mobilektro_mlb1280_meter_v1';
+    const STORAGE_KEY = 'lifepo4_80ah_meter_v1';
+    const STATS_STORAGE_KEY = 'lifepo4_80ah_daily_stats_v1';
 
-    // Aktueller Live-Zustand der Batterie
+    const WEEKDAYS_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+    const WEEKDAYS_FULL = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+    const MONTHS_FULL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
     const state = {
       connected: false,
       demoMode: false,
       demoScenario: 'charge',
-      protocol: 'none',       // 'ej' | 'jbd' | 'raw'
+      protocol: 'none',
       preferredProtocol: 'auto',
       pollIntervalMs: 2000,
       packetCount: 0,
+      checksumOkCount: 0,
 
-      // Messwerte
+      // Alle BMS-Messwerte
       deviceName: BATTERY_SPEC.name,
       voltage: null,
       current: 0,
+      chargeCurrent: 0,
+      dischargeCurrent: 0,
       power: 0,
       soc: null,
       remainingAh: null,
+      fullAh: null,
       nominalAh: BATTERY_SPEC.nominalCapacityAh,
       temperature: null,
-      cycles: 595,            // Bekannter Startwert aus Screenshot
+      tempSensors: [null, null, null, null],
+      cycles: null,
+      bmsStatusByte: null,
+      bmsFaults: 0,
+      bmsRuntimeMin: null,
+      balancingMask: 0,
       cells: [null, null, null, null],
-      chargeFet: true,
-      dischargeFet: true,
+      chargeFetEnabled: null,
+      dischargeFetEnabled: null,
       balancing: false,
       heating: false,
       lastUpdate: null,
 
-      // Diagramm-Historie (letzte 60 Werte)
+      // Sitzungs-Spitzenwerte
+      sessionMinV: null,
+      sessionMaxV: null,
+      sessionPeakChargeW: 0,
+      sessionPeakDischargeW: 0,
+
+      // Live-Verlauf (60 Punkte)
       powerHistory: [],
 
-      // Stromzähler (persistent gespeichert)
+      // Stromzähler & Tages-Statistik (persistent)
       meter: loadMeterData(),
+      dailyStats: loadDailyStats(),
+      demoStatsCache: null,
       lastTickTime: null,
       pendingOfflineDiffWh: null,
+
+      // Statistik-Ansichtsstatus
+      statsView: 'week', // 'week' | 'month' | 'year'
+      statsOffset: 0,    // 0 = aktuelle Woche/Monat/Jahr, -1 = vorherige usw.
 
       // BLE-Objekte
       bleDevice: null,
@@ -705,7 +921,7 @@
     };
 
     // -----------------------------------------------------------------------
-    // 2. PERSISTENTER SPEICHER (localStorage mit sicherem try/catch)
+    // 2. PERSISTENTER SPEICHER (Zähler & Kalender-Statistik)
     // -----------------------------------------------------------------------
     function defaultMeterData() {
       return {
@@ -734,13 +950,72 @@
     function saveMeterData() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.meter));
+      } catch (e) {}
+    }
+
+    function loadDailyStats() {
+      try {
+        const raw = localStorage.getItem(STATS_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
       } catch (e) {
-        // Ignorieren falls privater Modus Speicher blockiert
+        return {};
       }
     }
 
+    function saveDailyStats() {
+      try {
+        localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(state.dailyStats));
+      } catch (e) {}
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addEnergyToDay(dateKey, chargeWh, dischargeWh, isDemo = false) {
+      const store = isDemo ? getActiveStatsStore() : state.dailyStats;
+      if (!store[dateKey]) {
+        store[dateKey] = { chargeWh: 0, dischargeWh: 0 };
+      }
+      if (chargeWh > 0) store[dateKey].chargeWh += chargeWh;
+      if (dischargeWh > 0) store[dateKey].dischargeWh += dischargeWh;
+      if (!isDemo) saveDailyStats();
+    }
+
+    // Erzeugt realistische Beispiel-Statistiken für den Demo-Modus (ohne echte Daten zu verändern)
+    function buildDemoStats() {
+      const data = {};
+      const today = new Date();
+      for (let i = 364; i >= 0; i--) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+        const key = getLocalDateKey(d);
+        const month = d.getMonth();
+        // Saisonal realistische Solar-/Camping-Werte (Sommer höher, Winter moderater)
+        const seasonFactor = 0.55 + 0.45 * Math.sin(((month - 2) / 12) * Math.PI * 2);
+        const pseudoRand = Math.abs(Math.sin((d.getDate() * 13.7) + (month * 7.3) + (d.getFullYear() * 3.1)));
+        const pseudoRand2 = Math.abs(Math.cos((d.getDate() * 9.1) + (month * 11.4)));
+        const chargeWh = Math.round((180 + pseudoRand * 620) * seasonFactor);
+        const dischargeWh = Math.round((160 + pseudoRand2 * 560) * (0.75 + 0.25 * seasonFactor));
+        data[key] = { chargeWh, dischargeWh };
+      }
+      return data;
+    }
+
+    function getActiveStatsStore() {
+      if (state.demoMode) {
+        if (!state.demoStatsCache) state.demoStatsCache = buildDemoStats();
+        return state.demoStatsCache;
+      }
+      return state.dailyStats;
+    }
+
     // -----------------------------------------------------------------------
-    // 3. HILFSFUNKTIONEN (Formatierung, Toast, Modal, Diagnose-Log)
+    // 3. HILFSFUNKTIONEN
     // -----------------------------------------------------------------------
     function fmtDE(num, decimals = 1) {
       if (num === null || num === undefined || Number.isNaN(num)) return '--';
@@ -748,6 +1023,14 @@
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
+    }
+
+    function fmtEnergy(wh) {
+      if (wh === null || wh === undefined || Number.isNaN(wh)) return '--';
+      const abs = Math.abs(wh);
+      if (abs >= 10000) return `${fmtDE(wh / 1000, 1)} kWh`;
+      if (abs >= 1000) return `${fmtDE(wh / 1000, 2)} kWh`;
+      return `${fmtDE(wh, abs >= 100 ? 0 : 1)} Wh`;
     }
 
     function formatDuration(totalSec) {
@@ -758,13 +1041,17 @@
       return `${h}:${m}:${sec}`;
     }
 
-    function formatRuntime(hours) {
-      if (!Number.isFinite(hours) || hours <= 0 || hours > 999) return '--';
-      const totalMin = Math.round(hours * 60);
+    function formatRuntimeMinutes(totalMin) {
+      if (!Number.isFinite(totalMin) || totalMin <= 0 || totalMin > 60000) return '--';
       const h = Math.floor(totalMin / 60);
-      const m = totalMin % 60;
-      if (h === 0) return `${m} Min.`;
+      const m = Math.round(totalMin % 60);
+      if (h === 0) return `${m}m`;
       return `${h}h ${String(m).padStart(2, '0')}m`;
+    }
+
+    function formatRuntimeHours(hours) {
+      if (!Number.isFinite(hours) || hours <= 0 || hours > 999) return '--';
+      return formatRuntimeMinutes(hours * 60);
     }
 
     let toastTimer = null;
@@ -798,7 +1085,6 @@
       const el = document.getElementById('diagLog');
       const time = new Date().toLocaleTimeString('de-DE');
       const lines = (el.textContent + `\n[${time}] ${line}`).split('\n');
-      // Maximal letzte 120 Zeilen behalten für flüssige Performance
       el.textContent = lines.slice(-120).join('\n');
       el.scrollTop = el.scrollHeight;
     }
@@ -807,8 +1093,7 @@
       document.getElementById('diagLog').textContent = 'Protokoll geleert.';
     }
 
-    function copyDiagLog() {
-      const text = document.getElementById('diagLog').textContent;
+    function copyTextToClipboard(text, successMsg) {
       try {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -819,10 +1104,17 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('Diagnose-Log kopiert! Du kannst es jetzt einfügen.');
+        showToast(successMsg);
       } catch (e) {
         showToast('Kopieren fehlgeschlagen – bitte manuell markieren.');
       }
+    }
+
+    function copyDiagLog() {
+      copyTextToClipboard(
+        document.getElementById('diagLog').textContent,
+        'Diagnose-Log kopiert!'
+      );
     }
 
     function bytesToHex(arr) {
@@ -833,7 +1125,7 @@
     // 4. TAB-NAVIGATION
     // -----------------------------------------------------------------------
     function switchTab(tabName) {
-      const tabs = ['dashboard', 'cells', 'meter', 'diag'];
+      const tabs = ['dashboard', 'cells', 'meter', 'stats', 'diag'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const btn = document.getElementById(`nav-${t}`);
@@ -847,13 +1139,12 @@
           btn.classList.add('text-slate-400');
         }
       });
-      if (tabName === 'dashboard') {
-        requestAnimationFrame(drawChart);
-      }
+      if (tabName === 'dashboard') requestAnimationFrame(drawChart);
+      if (tabName === 'stats') requestAnimationFrame(renderStats);
     }
 
     // -----------------------------------------------------------------------
-    // 5. WEB BLUETOOTH VERBINDUNGS-ENGINE (E&J Tech + JBD/Xiaoxiang Auto-Erkennung)
+    // 5. WEB BLUETOOTH VERBINDUNGS-ENGINE
     // -----------------------------------------------------------------------
     async function handleConnectClick() {
       if (state.connected) {
@@ -869,7 +1160,7 @@
     async function connectBLE() {
       if (!navigator.bluetooth) {
         showToast('Web Bluetooth wird hier nicht unterstützt. Bitte Google Chrome (https://) nutzen!');
-        appendLog('FEHLER: navigator.bluetooth ist nicht verfügbar. Hinweis: Chrome benötigt HTTPS oder localhost.');
+        appendLog('FEHLER: navigator.bluetooth ist nicht verfügbar.');
         switchTab('diag');
         return;
       }
@@ -883,7 +1174,7 @@
 
         state.bleDevice = device;
         state.deviceName = device.name || BATTERY_SPEC.name;
-        appendLog(`Gerät gewählt: ${state.deviceName} (${device.id})`);
+        appendLog(`Gerät gewählt: ${state.deviceName}`);
 
         device.addEventListener('gattserverdisconnected', onDisconnected);
 
@@ -893,14 +1184,12 @@
 
         appendLog('Suche passende BMS-Services...');
         const services = await server.getPrimaryServices();
-        appendLog(`Gefundene Services (${services.length}): ` + services.map(s => s.uuid).join(', '));
 
         let foundWrite = null;
         let foundNotify = null;
         let detectedProto = 'raw';
         let activeServiceUuid = '';
 
-        // Durchlaufe alle gefundenen Services & Charakteristiken
         for (const service of services) {
           const sUuid = service.uuid.toLowerCase();
           let chars = [];
@@ -910,26 +1199,19 @@
             continue;
           }
 
-          appendLog(`Service ${sUuid} -> Chars: ` + chars.map(c => c.uuid.slice(4, 8)).join(', '));
-
           for (const ch of chars) {
             const cUuid = ch.uuid.toLowerCase();
-            // E&J / Nordic UART / Minew
             if (sUuid.startsWith('6e400001') || sUuid.startsWith('6e40fff0')) {
               if (ch.properties.write || ch.properties.writeWithoutResponse) foundWrite = ch;
               if (ch.properties.notify || ch.properties.indicate) foundNotify = ch;
               detectedProto = 'ej';
               activeServiceUuid = sUuid;
-            }
-            // JBD / Xiaoxiang (ff00 -> ff01 notify, ff02 write)
-            else if (sUuid.includes('0000ff00')) {
+            } else if (sUuid.includes('0000ff00')) {
               if (cUuid.includes('0000ff02') || ch.properties.write || ch.properties.writeWithoutResponse) foundWrite = ch;
               if (cUuid.includes('0000ff01') || ch.properties.notify) foundNotify = ch;
               detectedProto = 'jbd';
               activeServiceUuid = sUuid;
-            }
-            // Fallback: generischer UART Service (ffe0 / fff0)
-            else if (!foundNotify && (sUuid.includes('0000ffe0') || sUuid.includes('0000fff0'))) {
+            } else if (!foundNotify && (sUuid.includes('0000ffe0') || sUuid.includes('0000fff0'))) {
               if (ch.properties.write || ch.properties.writeWithoutResponse) foundWrite = ch;
               if (ch.properties.notify || ch.properties.indicate) foundNotify = ch;
               detectedProto = state.preferredProtocol === 'auto' ? 'ej' : state.preferredProtocol;
@@ -940,23 +1222,26 @@
         }
 
         if (!foundNotify) {
-          throw new Error('Keine kompatible BMS-Daten-Charakteristik gefunden. Siehe Diagnose-Log.');
+          throw new Error('Keine kompatible BMS-Daten-Charakteristik gefunden.');
         }
 
         state.writeChar = foundWrite;
         state.notifyChar = foundNotify;
         state.protocol = state.preferredProtocol === 'auto' ? detectedProto : state.preferredProtocol;
         state.connected = true;
-        state.lastTickTime = Date.now();
+        state.lastTickTime = null; // Erst nach Offline-Check starten
         state.rxAsciiBuffer = '';
         state.rxBinaryBuffer = [];
+        state.sessionMinV = null;
+        state.sessionMaxV = null;
+        state.sessionPeakChargeW = 0;
+        state.sessionPeakDischargeW = 0;
 
         document.getElementById('diagUuid').textContent = activeServiceUuid || foundNotify.uuid;
         document.getElementById('diagProtocol').textContent =
-          state.protocol === 'ej' ? 'E&J Technology (ASCII)' :
+          state.protocol === 'ej' ? 'E&J Technology (ASCII 0x008C)' :
           state.protocol === 'jbd' ? 'JBD / Xiaoxiang (Binär)' : 'Rohdaten-Modus';
 
-        // Benachrichtigungen (Notifications) vom BMS abonnieren
         await foundNotify.startNotifications();
         foundNotify.addEventListener('characteristicvaluechanged', handleBleNotification);
 
@@ -964,13 +1249,12 @@
         showToast(`Mit ${state.deviceName} verbunden!`);
         updateConnectionUI();
 
-        // Sofort erste Abfrage senden & Intervall starten
         await pollBMS();
         startPolling();
 
       } catch (err) {
         appendLog(`VERBINDUNGSFEHLER: ${err.message || err}`);
-        showToast('Verbindung fehlgeschlagen – Details im Tab "Diagnose".');
+        showToast('Verbindung fehlgeschlagen – Details unter "Diagnose".');
         disconnectBLE();
       }
     }
@@ -995,6 +1279,7 @@
       state.writeChar = null;
       state.notifyChar = null;
       updateConnectionUI();
+      renderDashboard();
       appendLog('Bluetooth-Verbindung getrennt.');
     }
 
@@ -1023,15 +1308,12 @@
       }
     }
 
-    // Sendet den passenden Abfrage-Befehl ans BMS
     async function pollBMS() {
       if (!state.connected || !state.writeChar) return;
       if (state.protocol === 'ej') {
-        // E&J Technology Echtzeit-Abfrage: ":000250000E03~"
         const cmd = new TextEncoder().encode(':000250000E03~');
         await writeToBle(cmd);
       } else if (state.protocol === 'jbd') {
-        // JBD wechselt zwischen Basisdaten (0x03) und Zellspannungen (0x04)
         const cmdBasic = new Uint8Array([0xDD, 0xA5, 0x03, 0x00, 0xFF, 0xFD, 0x77]);
         const cmdCells = new Uint8Array([0xDD, 0xA5, 0x04, 0x00, 0xFF, 0xFC, 0x77]);
         await writeToBle(state.jbdCmdToggle % 2 === 0 ? cmdBasic : cmdCells);
@@ -1040,13 +1322,12 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. EINGEHENDE BLUETOOTH-DATEN VERARBEITEN (E&J + JBD PARSER)
+    // 6. VOLLSTÄNDIGER BMS-PARSER (ALLE 69 BYTES DES E&J FRAMES + JBD)
     // -----------------------------------------------------------------------
     function handleBleNotification(event) {
       const value = event.target.value;
       const chunk = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
 
-      // Prüfe ob es sich um ASCII-E&J-Daten (':' ... '~') handelt
       const asText = new TextDecoder('ascii', { fatal: false }).decode(chunk);
       if (state.protocol === 'ej' || asText.includes(':') || state.rxAsciiBuffer.length > 0) {
         state.rxAsciiBuffer += asText;
@@ -1058,7 +1339,7 @@
           const frame = state.rxAsciiBuffer.slice(startIdx, endIdx + 1);
           state.rxAsciiBuffer = state.rxAsciiBuffer.slice(endIdx + 1);
           state.packetCount++;
-          if (state.packetCount <= 5 || state.packetCount % 15 === 0) {
+          if (state.packetCount <= 5 || state.packetCount % 20 === 0) {
             appendLog(`RX E&J (${frame.length} Zeichen): ${frame}`);
           }
           parseEJFrame(frame);
@@ -1066,7 +1347,6 @@
         return;
       }
 
-      // Prüfe ob es sich um JBD Binärdaten (0xDD ... 0x77) handelt
       if (state.protocol === 'jbd' || chunk[0] === 0xDD || state.rxBinaryBuffer.length > 0) {
         if (chunk[0] === 0xDD && state.rxBinaryBuffer.length === 0) {
           state.rxBinaryBuffer = Array.from(chunk);
@@ -1081,7 +1361,8 @@
             state.rxBinaryBuffer = [];
             if (frame[0] === 0xDD && frame[frame.length - 1] === 0x77) {
               state.packetCount++;
-              if (state.packetCount <= 5 || state.packetCount % 15 === 0) {
+              state.checksumOkCount++;
+              if (state.packetCount <= 5 || state.packetCount % 20 === 0) {
                 appendLog(`RX JBD (${frame.length} B): ${bytesToHex(frame)}`);
               }
               parseJBDFrame(frame);
@@ -1092,30 +1373,63 @@
         return;
       }
 
-      // Sonstige Rohdaten ins Diagnose-Log schreiben
       state.packetCount++;
       appendLog(`RX RAW (${chunk.length} B): ${bytesToHex(chunk)}`);
     }
 
-    // --- Parser A: E&J Technology BMS (typisch für G-12V80AH-0819) ---
+    function verifyEJChecksum(hexBody) {
+      if (hexBody.length < 4) return false;
+      const payload = hexBody.slice(0, -2);
+      const expected = parseInt(hexBody.slice(-2), 16);
+      let sum = 0;
+      for (let i = 0; i < payload.length; i++) {
+        sum += payload.charCodeAt(i);
+      }
+      const onesComp = (~sum) & 0xFF;
+      const twosComp = (-sum) & 0xFF;
+      return expected === onesComp || expected === twosComp;
+    }
+
+    function decodeEJFaults(mask) {
+      if (!mask) return ['Keine Fehler (0x0000)'];
+      const labels = [
+        [0x0001, 'Zell-Überspannung'],
+        [0x0002, 'Zell-Unterspannung'],
+        [0x0004, 'Pack-Überspannung'],
+        [0x0008, 'Pack-Unterspannung'],
+        [0x0010, 'Lade-Übertemperatur'],
+        [0x0020, 'Lade-Untertemperatur'],
+        [0x0040, 'Entlade-Übertemperatur'],
+        [0x0080, 'Entlade-Untertemperatur'],
+        [0x0100, 'Lade-Überstrom'],
+        [0x0200, 'Entlade-Überstrom'],
+        [0x0400, 'Kurzschluss-Schutz'],
+        [0x0800, 'BMS-IC Fehler'],
+        [0x1000, 'MOSFET-Übertemperatur']
+      ];
+      const found = labels.filter(([bit]) => (mask & bit) !== 0).map(([, text]) => text);
+      if (found.length === 0) return [`Code 0x${mask.toString(16).toUpperCase().padStart(4, '0')}`];
+      return found;
+    }
+
     function parseEJFrame(asciiFrame) {
       try {
         const hexBody = asciiFrame.replace(/^:/, '').replace(/~$/, '').trim();
         if (hexBody.length < 40 || hexBody.length % 2 !== 0) return;
 
-        // ASCII-Hex in Byte-Array umwandeln
+        if (verifyEJChecksum(hexBody)) {
+          state.checksumOkCount++;
+        }
+
         const b = new Uint8Array(hexBody.length / 2);
         for (let i = 0; i < b.length; i++) {
           b[i] = parseInt(hexBody.substr(i * 2, 2), 16);
         }
 
-        const cmd = b[1];
-        if (cmd !== 0x82) return; // 0x82 = Antwort auf Echtzeitdaten (0x02)
-
+        if (b[1] !== 0x82) return;
         const u16 = (idx) => (idx + 1 < b.length) ? ((b[idx] << 8) | b[idx + 1]) : 0;
 
-        // 1. Suche die 4 LiFePO4-Zellspannungen (Standard-Start bei Byte 12,
-        //    mit automatischer Plausibilitätsprüfung 2.4V - 3.85V falls Firmware leicht abweicht)
+        // 1. 4S Zellspannungen (Standard ab Byte 12)
         let cellStart = 12;
         const isPlausible4S = (off) => {
           if (off + 8 > b.length) return false;
@@ -1144,52 +1458,93 @@
             sumV += v;
           }
         }
-
         if (cells.length === 4) {
           state.cells = cells;
           state.voltage = sumV;
         }
 
-        // 2. Ladestrom & Entladestrom (liegen bei E&J direkt nach den 16 Zell-Slots = cellStart + 32)
+        // 2. Ladestrom & Entladestrom (Bytes 44..47)
         const currOff = cellStart + 32;
         if (currOff + 4 <= b.length) {
           const chgA = u16(currOff) / 100;
           const disA = u16(currOff + 2) / 100;
           if (chgA < 250 && disA < 400) {
+            state.chargeCurrent = chgA;
+            state.dischargeCurrent = disA;
             state.current = chgA - disA;
           }
         }
 
-        // 3. Temperaturen (Offset currOff + 4, jeweils val - 40 °C)
+        // 3. Alle 4 Temperatursensoren (Bytes 48..51, jeweils -40 °C)
         const tempOff = currOff + 4;
         if (tempOff + 4 <= b.length) {
-          const temps = [];
+          const sensors = [];
+          const validTemps = [];
           for (let i = 0; i < 4; i++) {
             const rawT = b[tempOff + i];
-            if (rawT > 0 && rawT < 150) temps.push(rawT - 40);
+            if (rawT > 0 && rawT < 150) {
+              const tC = rawT - 40;
+              sensors.push(tC);
+              validTemps.push(tC);
+            } else {
+              sensors.push(null);
+            }
           }
-          if (temps.length > 0) {
-            state.temperature = temps.reduce((a, c) => a + c, 0) / temps.length;
+          state.tempSensors = sensors;
+          if (validTemps.length > 0) {
+            state.temperature = validTemps.reduce((a, c) => a + c, 0) / validTemps.length;
           }
         }
 
-        // 4. SOC, Zyklen & MOSFET-Flags (je nach 0x80 / 0x8C Frame-Länge)
-        const socIdx = currOff + 11;
-        if (socIdx < b.length && b[socIdx] <= 100) {
-          state.soc = b[socIdx];
+        // 4. Status-Byte / MOSFETs (Byte 52 = currOff + 8)
+        if (currOff + 8 < b.length) {
+          const st = b[currOff + 8];
+          state.bmsStatusByte = st;
+          // In E&J (0xF0 im Normalbetrieb): Bits 7/6 bzw. 5/4 zeigen Freigabe an, untere Bits Zusatzstatus
+          state.dischargeFetEnabled = (st & 0x80) !== 0;
+          state.chargeFetEnabled = (st & 0x40) !== 0;
+          state.heating = ((st & 0x04) !== 0) || (state.temperature !== null && state.temperature <= 0 && state.chargeCurrent > 0.5);
+        }
+
+        // 5. Schutz- & Alarm-Flags (Bytes 53..54 = currOff + 9)
+        if (currOff + 10 < b.length) {
+          state.bmsFaults = u16(currOff + 9);
+        }
+
+        // 6. BMS-Restlaufzeit in Minuten (Bytes 55..56 = currOff + 11)
+        if (currOff + 12 < b.length) {
+          const rtMin = u16(currOff + 11);
+          if (rtMin > 0 && rtMin < 65000) state.bmsRuntimeMin = rtMin;
+        }
+
+        // 7. Ladezyklen (Bytes 57..58 = currOff + 13)
+        if (currOff + 14 < b.length) {
+          const cyc = u16(currOff + 13);
+          if (cyc >= 0 && cyc < 30000) state.cycles = cyc;
+        }
+
+        // 8. Balancing-Bitmaske pro Zelle (Bytes 59..60 = currOff + 15)
+        if (currOff + 16 < b.length) {
+          state.balancingMask = u16(currOff + 15);
+          state.balancing = state.balancingMask !== 0;
+        }
+
+        // 9. SOC % (Byte 61 = currOff + 17)
+        if (currOff + 17 < b.length && b[currOff + 17] <= 100) {
+          state.soc = b[currOff + 17];
         } else if (state.voltage) {
-          // Fallback: SOC grob über LiFePO4 Ruhespannung schätzen
           state.soc = estimateLiFePO4Soc(state.voltage);
         }
 
-        const cycIdx = currOff + 14;
-        if (cycIdx + 1 < b.length) {
-          const cyc = u16(cycIdx);
-          if (cyc > 0 && cyc < 20000) state.cycles = cyc;
-        }
-
-        // Restkapazität berechnen
-        if (state.soc !== null) {
+        // 10. Erweiterte Kapazitätswerte (Bytes 62..67 = currOff + 18..23)
+        if (currOff + 23 < b.length) {
+          const remAh = u16(currOff + 18) / 10;
+          const fullAh = u16(currOff + 20) / 10;
+          const designAh = u16(currOff + 22) / 10;
+          if (remAh >= 0 && remAh <= 500) state.remainingAh = remAh;
+          if (fullAh > 5 && fullAh <= 500) state.fullAh = fullAh;
+          if (designAh > 5 && designAh <= 500) state.nominalAh = designAh;
+        } else if (state.soc !== null) {
           state.remainingAh = (state.soc / 100) * state.nominalAh;
         }
 
@@ -1199,12 +1554,10 @@
       }
     }
 
-    // --- Parser B: JBD / Xiaoxiang BMS (Standard 0xDD 0x03 & 0x04) ---
     function parseJBDFrame(b) {
       try {
         const cmd = b[1];
-        const status = b[2];
-        if (status !== 0x00) return;
+        if (b[2] !== 0x00) return;
 
         const u16 = (idx) => (b[idx] << 8) | b[idx + 1];
         const s16 = (idx) => {
@@ -1215,25 +1568,37 @@
         if (cmd === 0x03 && b.length >= 29) {
           state.voltage = u16(4) / 100;
           state.current = s16(6) / 100;
+          state.chargeCurrent = state.current > 0 ? state.current : 0;
+          state.dischargeCurrent = state.current < 0 ? Math.abs(state.current) : 0;
           state.remainingAh = u16(8) / 100;
           const nomAh = u16(10) / 100;
-          if (nomAh > 5 && nomAh < 1000) state.nominalAh = nomAh;
+          if (nomAh > 5 && nomAh < 1000) {
+            state.nominalAh = nomAh;
+            state.fullAh = nomAh;
+          }
           state.cycles = u16(12);
-          const balLow = u16(16);
-          const balHigh = u16(18);
-          state.balancing = (balLow | balHigh) !== 0;
+          state.balancingMask = u16(16);
+          state.balancing = (u16(16) | u16(18)) !== 0;
+          state.bmsFaults = u16(20);
           state.soc = b[23];
           const fet = b[24];
-          state.chargeFet = (fet & 0x01) !== 0;
-          state.dischargeFet = (fet & 0x02) !== 0;
+          state.bmsStatusByte = fet;
+          state.chargeFetEnabled = (fet & 0x01) !== 0;
+          state.dischargeFetEnabled = (fet & 0x02) !== 0;
 
           const ntcCount = b[26];
           if (ntcCount > 0 && 27 + ntcCount * 2 <= b.length - 3) {
-            let tSum = 0;
-            for (let i = 0; i < ntcCount; i++) {
-              tSum += (u16(27 + i * 2) - 2731) / 10;
+            const sensors = [];
+            for (let i = 0; i < 4; i++) {
+              if (i < ntcCount) {
+                sensors.push((u16(27 + i * 2) - 2731) / 10);
+              } else {
+                sensors.push(null);
+              }
             }
-            state.temperature = tSum / ntcCount;
+            state.tempSensors = sensors;
+            const valid = sensors.filter(v => v !== null);
+            state.temperature = valid.reduce((a, c) => a + c, 0) / valid.length;
           }
           finalizeMeasurementUpdate();
         } else if (cmd === 0x04 && b.length >= 15) {
@@ -1263,19 +1628,28 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. STROMZÄHLER (Wattstunden-Integration & Offline-Differenz-Check)
+    // 7. STROMZÄHLER & AUTOMATISCHE TAGES-STATISTIK
     // -----------------------------------------------------------------------
     function finalizeMeasurementUpdate() {
       const now = Date.now();
       state.lastUpdate = new Date();
       state.power = (state.voltage || 0) * (state.current || 0);
 
-      // Aktuell gespeicherte Wh bestimmen
+      // Sitzungs-Spitzenwerte aktualisieren
+      if (state.voltage !== null) {
+        if (state.sessionMinV === null || state.voltage < state.sessionMinV) state.sessionMinV = state.voltage;
+        if (state.sessionMaxV === null || state.voltage > state.sessionMaxV) state.sessionMaxV = state.voltage;
+      }
+      if (state.power > state.sessionPeakChargeW) state.sessionPeakChargeW = state.power;
+      if (state.power < 0 && Math.abs(state.power) > state.sessionPeakDischargeW) {
+        state.sessionPeakDischargeW = Math.abs(state.power);
+      }
+
       const currentStoredWh = state.remainingAh !== null
         ? state.remainingAh * BATTERY_SPEC.nominalVoltage
         : (state.soc !== null ? (state.soc / 100) * BATTERY_SPEC.nominalEnergyWh : null);
 
-      // Einmaliger Offline-Differenz-Check nach neuem Verbinden (nur im Echtbetrieb)
+      // Einmaliger Offline-Differenz-Check beim neuen Verbinden
       if (!state.demoMode && currentStoredWh !== null && state.meter.lastKnownWh !== null && state.lastTickTime === null) {
         const diff = currentStoredWh - state.meter.lastKnownWh;
         if (Math.abs(diff) >= 8) {
@@ -1284,25 +1658,27 @@
         }
       }
 
-      // Live-Integration in Wh und Ah (Trapez-/Zeitintervall-Zähler)
+      // Live-Integration (Wh & Ah) -> in Trip, Gesamt UND heutige Tagesstatistik
       if (state.lastTickTime !== null) {
         const dtSec = (now - state.lastTickTime) / 1000;
         if (dtSec > 0 && dtSec < 30) {
           const dtHours = dtSec / 3600;
           const dWh = Math.abs(state.power) * dtHours;
           const dAh = Math.abs(state.current) * dtHours;
+          const todayKey = getLocalDateKey();
 
           state.meter.tripSeconds += dtSec;
 
-          // Kleines Rauschen unter 0.4 W ignorieren
           if (state.power > 0.4) {
             state.meter.tripChargeWh += dWh;
             state.meter.tripChargeAh += dAh;
-            state.meter.totalChargeWh += dWh;
+            if (!state.demoMode) state.meter.totalChargeWh += dWh;
+            addEnergyToDay(todayKey, dWh, 0, state.demoMode);
           } else if (state.power < -0.4) {
             state.meter.tripDischargeWh += dWh;
             state.meter.tripDischargeAh += dAh;
-            state.meter.totalDischargeWh += dWh;
+            if (!state.demoMode) state.meter.totalDischargeWh += dWh;
+            addEnergyToDay(todayKey, 0, dWh, state.demoMode);
           }
         }
       }
@@ -1312,9 +1688,8 @@
         state.meter.lastKnownWh = currentStoredWh;
         state.meter.lastSeenTimestamp = now;
       }
-      saveMeterData();
+      if (!state.demoMode) saveMeterData();
 
-      // Diagramm-Historie füllen
       state.powerHistory.push(state.power);
       if (state.powerHistory.length > 60) state.powerHistory.shift();
 
@@ -1335,17 +1710,20 @@
     function applyOfflineDiff() {
       if (state.pendingOfflineDiffWh === null) return;
       const d = state.pendingOfflineDiffWh;
+      const todayKey = getLocalDateKey();
       if (d > 0) {
         state.meter.totalChargeWh += d;
         state.meter.tripChargeWh += d;
+        addEnergyToDay(todayKey, d, 0, false);
       } else {
         state.meter.totalDischargeWh += Math.abs(d);
         state.meter.tripDischargeWh += Math.abs(d);
+        addEnergyToDay(todayKey, 0, Math.abs(d), false);
       }
       saveMeterData();
       dismissOfflineDiff();
-      renderMeter();
-      showToast('Differenz zum Stromzähler hinzugefügt!');
+      renderAll();
+      showToast('Differenz für heute & im Stromzähler verbucht!');
     }
 
     function dismissOfflineDiff() {
@@ -1356,7 +1734,7 @@
     function askResetTrip() {
       openModal(
         'Trip-Stromzähler zurücksetzen?',
-        'Der aktuelle Trip-Zähler (Rein, Raus und Messzeit) wird auf 0 gestellt. Dein dauerhafter Gesamt-Zähler bleibt erhalten.',
+        'Der aktuelle Trip-Zähler (Rein, Raus und Messzeit) wird auf 0 gestellt. Dein Gesamt-Zähler und die Kalender-Statistik bleiben erhalten.',
         'Trip auf 0 setzen',
         () => {
           state.meter.tripChargeWh = 0;
@@ -1374,21 +1752,55 @@
     function askResetTotal() {
       openModal(
         'Gesamt-Stromzähler löschen?',
-        'Alle auf dem Handy gespeicherten Gesamt-Wattstunden (Geladen & Verbraucht) werden unwiderruflich auf 0 gesetzt.',
-        'Alles löschen',
+        'Die gespeicherten Gesamt-Wattstunden werden auf 0 gesetzt. (Deine Kalender-Statistik bleibt erhalten.)',
+        'Zurücksetzen',
         () => {
           state.meter.totalChargeWh = 0;
           state.meter.totalDischargeWh = 0;
           state.meter.lastKnownWh = null;
           saveMeterData();
           renderMeter();
-          showToast('Gesamt-Zähler gelöscht.');
+          showToast('Gesamt-Zähler zurückgesetzt.');
         }
       );
     }
 
+    // Manueller Eintrag in die Statistik
+    function addManualStatEntry() {
+      const dateVal = document.getElementById('manualDate').value || getLocalDateKey();
+      const chg = parseFloat(document.getElementById('manualCharge').value) || 0;
+      const dis = parseFloat(document.getElementById('manualDischarge').value) || 0;
+
+      if (chg <= 0 && dis <= 0) {
+        showToast('Bitte gib mindestens einen Wh-Wert (Geladen oder Verbraucht) ein.');
+        return;
+      }
+
+      addEnergyToDay(dateVal, Math.max(0, chg), Math.max(0, dis), false);
+      if (chg > 0) state.meter.totalChargeWh += chg;
+      if (dis > 0) state.meter.totalDischargeWh += dis;
+      saveMeterData();
+
+      document.getElementById('manualCharge').value = '';
+      document.getElementById('manualDischarge').value = '';
+      renderAll();
+      showToast(`Für ${dateVal} zur Statistik hinzugefügt!`);
+    }
+
+    function exportStatsBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        meter: state.meter,
+        dailyStats: state.dailyStats
+      };
+      copyTextToClipboard(
+        JSON.stringify(payload, null, 2),
+        'Statistik-Backup in Zwischenablage kopiert!'
+      );
+    }
+
     // -----------------------------------------------------------------------
-    // 8. DEMO-MODUS (Sofort testbar auf dem Xiaomi 14T ohne Batterie)
+    // 8. DEMO-MODUS
     // -----------------------------------------------------------------------
     function toggleDemoMode() {
       if (state.connected) disconnectBLE();
@@ -1399,23 +1811,33 @@
         controls.classList.remove('hidden');
         state.voltage = 13.16;
         state.soc = 78;
-        state.remainingAh = 62.4;
+        state.remainingAh = 65.0;
+        state.fullAh = 85.0;
         state.nominalAh = 80.0;
-        state.temperature = 19.4;
-        state.cycles = 595;
-        state.cells = [3.290, 3.292, 3.289, 3.291];
-        state.chargeFet = true;
-        state.dischargeFet = true;
+        state.temperature = 9.0;
+        state.tempSensors = [9.0, 9.0, 10.0, 9.0];
+        state.cycles = 596;
+        state.bmsStatusByte = 0xF0;
+        state.chargeFetEnabled = true;
+        state.dischargeFetEnabled = true;
+        state.bmsFaults = 0;
+        state.bmsRuntimeMin = 35502;
+        state.balancingMask = 0;
+        state.cells = [3.287, 3.293, 3.293, 3.288];
         state.balancing = false;
         state.heating = false;
         state.lastTickTime = Date.now();
         state.powerHistory = [];
+        state.sessionMinV = null;
+        state.sessionMaxV = null;
+        state.sessionPeakChargeW = 0;
+        state.sessionPeakDischargeW = 0;
 
         setDemoScenario('charge');
         state.demoTimer = setInterval(demoTick, 1000);
         document.getElementById('diagProtocol').textContent = 'Demo-Simulation';
-        appendLog('Demo-Modus gestartet (simuliert MOBILEKTRO MLB-1280D-NT).');
-        showToast('Demo-Modus aktiv – schau dir auch den Tab "Zähler" an!');
+        appendLog('Demo-Modus gestartet (inkl. Jahres-Beispielstatistik).');
+        showToast('Demo aktiv – schau dir auch "Statistik" & "Zellen" an!');
       } else {
         controls.classList.add('hidden');
         clearInterval(state.demoTimer);
@@ -1424,6 +1846,7 @@
         showToast('Demo-Modus beendet.');
       }
       updateConnectionUI();
+      renderAll();
     }
 
     function setDemoScenario(scenario) {
@@ -1444,29 +1867,40 @@
 
       if (state.demoScenario === 'charge') {
         state.current = 22.0 + (Math.random() - 0.5) * 0.8;
+        state.chargeCurrent = state.current;
+        state.dischargeCurrent = 0;
         state.cells = [3.342 + jitter, 3.346 + jitter, 3.340 + jitter, 3.344 + jitter];
-        state.balancing = state.soc > 92;
-        state.remainingAh = Math.min(80, state.remainingAh + (state.current / 3600));
+        state.balancingMask = 0x0002; // Demo: Zelle 2 balanciert
+        state.balancing = true;
+        state.remainingAh = Math.min(85, state.remainingAh + (state.current / 3600));
       } else if (state.demoScenario === 'discharge') {
         state.current = -35.0 + (Math.random() - 0.5) * 1.2;
+        state.chargeCurrent = 0;
+        state.dischargeCurrent = Math.abs(state.current);
         state.cells = [3.228 + jitter, 3.231 + jitter, 3.225 + jitter, 3.229 + jitter];
+        state.balancingMask = 0;
         state.balancing = false;
         state.remainingAh = Math.max(0, state.remainingAh + (state.current / 3600));
       } else {
         state.current = 0;
-        state.cells = [3.290 + jitter * 0.2, 3.291, 3.290, 3.290 - jitter * 0.2];
+        state.chargeCurrent = 0;
+        state.dischargeCurrent = 0;
+        state.cells = [3.287, 3.293, 3.293, 3.288];
+        state.balancingMask = 0;
         state.balancing = false;
       }
 
       state.voltage = state.cells.reduce((a, b) => a + b, 0);
-      state.soc = Math.round((state.remainingAh / state.nominalAh) * 100);
-      state.temperature = 19.4 + (Math.abs(state.current) * 0.05) + (Math.random() - 0.5) * 0.2;
+      state.soc = Math.min(100, Math.round((state.remainingAh / (state.fullAh || state.nominalAh)) * 100));
+      const baseT = 18.0 + Math.abs(state.current) * 0.06;
+      state.tempSensors = [baseT, baseT + 0.4, baseT + 1.8, baseT - 0.3];
+      state.temperature = state.tempSensors.reduce((a, c) => a + c, 0) / 4;
 
       finalizeMeasurementUpdate();
     }
 
     // -----------------------------------------------------------------------
-    // 9. WAKE LOCK (Display wach halten beim Langzeit-Messen) & EINSTELLUNGEN
+    // 9. WAKE LOCK & EINSTELLUNGEN
     // -----------------------------------------------------------------------
     async function toggleWakeLock() {
       const btn = document.getElementById('btnWakeLock');
@@ -1503,7 +1937,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 10. UI-RENDERING (Dashboard, Zellen, Stromzähler, Diagramm)
+    // 10. UI-RENDERING (Dashboard, Zellen & BMS-Details, Zähler)
     // -----------------------------------------------------------------------
     function updateConnectionUI() {
       const badge = document.getElementById('modeBadge');
@@ -1514,26 +1948,26 @@
       document.getElementById('headerDeviceName').textContent = state.deviceName;
 
       if (state.connected) {
-        badge.textContent = 'Live BLE';
-        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        badge.textContent = 'Live';
+        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0';
         btnText.textContent = 'Trennen';
-        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 flex items-center gap-1.5 active:scale-95 transition';
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 flex items-center gap-1.5 active:scale-95 transition';
         meterBadge.textContent = '● Misst live';
-        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0';
       } else if (state.demoMode) {
         badge.textContent = 'Demo';
-        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0';
         btnText.textContent = 'Verbinden';
-        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition';
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition';
         meterBadge.textContent = '● Demo aktiv';
-        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30';
+        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0';
       } else {
         badge.textContent = 'Getrennt';
-        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700';
+        badge.className = 'text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 shrink-0';
         btnText.textContent = 'Verbinden';
-        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition';
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 active:scale-95 transition';
         meterBadge.textContent = 'Pausiert';
-        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-800 text-slate-400';
+        meterBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-800 text-slate-400 shrink-0';
       }
     }
 
@@ -1541,11 +1975,15 @@
       renderDashboard();
       renderCells();
       renderMeter();
+      renderStats();
       drawChart();
-      document.getElementById('diagPackets').textContent = state.packetCount;
+
+      const okPct = state.packetCount > 0 ? Math.round((state.checksumOkCount / state.packetCount) * 100) : 100;
+      document.getElementById('diagPackets').textContent = `${state.packetCount} (${okPct}% OK)`;
     }
 
     function renderDashboard() {
+      const isOnline = state.connected || state.demoMode;
       const soc = state.soc !== null ? Math.max(0, Math.min(100, state.soc)) : null;
       const ring = document.getElementById('socRing');
       const circumference = 314.16;
@@ -1560,7 +1998,8 @@
       }
 
       const remAh = state.remainingAh !== null ? fmtDE(state.remainingAh, 1) : '--';
-      document.getElementById('socAhValue').textContent = `${remAh} / ${fmtDE(state.nominalAh, 0)} Ah`;
+      const capRefAh = state.fullAh || state.nominalAh;
+      document.getElementById('socAhValue').textContent = `${remAh} / ${fmtDE(capRefAh, 0)} Ah`;
 
       // Status-Farbe & Text
       const dot = document.getElementById('statusDot');
@@ -1568,14 +2007,14 @@
       const pEl = document.getElementById('powerValue');
       const pHint = document.getElementById('powerHint');
 
-      if (state.power > 1) {
+      if (isOnline && state.power > 1) {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
         lbl.textContent = 'Wird geladen';
         lbl.className = 'text-sm font-bold text-emerald-400';
         pEl.textContent = `+${fmtDE(state.power, 0)} W`;
         pEl.className = 'text-2xl font-extrabold text-emerald-400 tracking-tight mt-0.5';
         pHint.textContent = 'Energie fließt in die Batterie';
-      } else if (state.power < -1) {
+      } else if (isOnline && state.power < -1) {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
         lbl.textContent = 'Wird entladen';
         lbl.className = 'text-sm font-bold text-amber-400';
@@ -1583,8 +2022,8 @@
         pEl.className = 'text-2xl font-extrabold text-amber-400 tracking-tight mt-0.5';
         pHint.textContent = 'Verbraucher aktiv';
       } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
-        lbl.textContent = (state.connected || state.demoMode) ? 'Standby (Ruhe)' : 'Getrennt';
+        dot.className = isOnline ? 'w-2.5 h-2.5 rounded-full bg-sky-400' : 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        lbl.textContent = isOnline ? 'Standby (Ruhe)' : 'Getrennt';
         lbl.className = 'text-sm font-bold text-slate-200';
         pEl.textContent = '0 W';
         pEl.className = 'text-2xl font-extrabold text-white tracking-tight mt-0.5';
@@ -1595,40 +2034,89 @@
       const storedWh = state.remainingAh !== null ? state.remainingAh * BATTERY_SPEC.nominalVoltage : null;
       document.getElementById('storedWhValue').textContent = storedWh !== null ? `${fmtDE(storedWh, 0)} Wh` : '-- Wh';
 
-      let runtimeText = '∞';
-      if (state.current < -0.3 && state.remainingAh !== null) {
-        runtimeText = formatRuntime(state.remainingAh / Math.abs(state.current));
-      } else if (state.current > 0.3 && state.remainingAh !== null) {
-        const missingAh = Math.max(0, state.nominalAh - state.remainingAh);
-        runtimeText = `Voll in ${formatRuntime(missingAh / state.current)}`;
+      const rtLbl = document.getElementById('runtimeLabel');
+      let runtimeText = '--';
+      if (isOnline && state.current < -0.3 && state.remainingAh !== null) {
+        rtLbl.textContent = 'Leer in';
+        runtimeText = formatRuntimeHours(state.remainingAh / Math.abs(state.current));
+      } else if (isOnline && state.current > 0.3 && state.remainingAh !== null) {
+        rtLbl.textContent = 'Voll in';
+        const missingAh = Math.max(0, (state.fullAh || state.nominalAh) - state.remainingAh);
+        runtimeText = formatRuntimeHours(missingAh / state.current);
+      } else if (isOnline && state.bmsRuntimeMin) {
+        rtLbl.textContent = 'Standby';
+        runtimeText = formatRuntimeMinutes(state.bmsRuntimeMin);
+      } else {
+        rtLbl.textContent = 'Restzeit';
       }
       document.getElementById('runtimeValue').textContent = runtimeText;
 
       // 4 Kacheln
       document.getElementById('voltageValue').textContent = state.voltage !== null ? `${fmtDE(state.voltage, 2)} V` : '-- V';
+      if (state.sessionMinV !== null && state.sessionMaxV !== null) {
+        document.getElementById('voltageRangeHint').textContent = `Min ${fmtDE(state.sessionMinV, 2)} • Max ${fmtDE(state.sessionMaxV, 2)} V`;
+      }
+
       const curSign = state.current > 0.05 ? '+' : '';
-      document.getElementById('currentValue').textContent = (state.connected || state.demoMode) ? `${curSign}${fmtDE(state.current, 1)} A` : '-- A';
+      document.getElementById('currentValue').textContent = isOnline ? `${curSign}${fmtDE(state.current, 1)} A` : '-- A';
+      const cRate = Math.abs(state.current) / (state.nominalAh || 80);
+      document.getElementById('currentHint').textContent = `${fmtDE(cRate, 2)} C • Max. 80 A`;
+
       document.getElementById('tempValue').textContent = state.temperature !== null ? `${fmtDE(state.temperature, 1)} °C` : '-- °C';
+      const validT = state.tempSensors.filter(v => v !== null);
+      if (validT.length > 0) {
+        document.getElementById('tempHint').textContent = `${validT.length} Sensoren (${fmtDE(Math.min(...validT), 0)}–${fmtDE(Math.max(...validT), 0)} °C)`;
+      }
+
       document.getElementById('cyclesValue').textContent = state.cycles !== null ? `${state.cycles}` : '--';
+
+      const healthEl = document.getElementById('healthHint');
+      if (state.bmsFaults > 0) {
+        healthEl.textContent = `Warnung (0x${state.bmsFaults.toString(16).toUpperCase()})`;
+        healthEl.className = 'text-[11px] text-rose-400 mt-0.5 font-semibold';
+      } else if (state.fullAh) {
+        const sohPct = Math.round((state.fullAh / state.nominalAh) * 100);
+        healthEl.textContent = `SOH ${sohPct}% (${fmtDE(state.fullAh, 0)} Ah)`;
+        healthEl.className = 'text-[11px] text-emerald-400 mt-0.5';
+      } else {
+        healthEl.textContent = 'Zustand: Perfekt';
+        healthEl.className = 'text-[11px] text-emerald-400 mt-0.5';
+      }
 
       if (state.lastUpdate) {
         document.getElementById('lastUpdateText').textContent = state.lastUpdate.toLocaleTimeString('de-DE');
       }
 
-      // Status-Chips
-      setChip('chipChargeFet', 'chipChargeFetVal', state.chargeFet, 'EIN', 'AUS', 'emerald');
-      setChip('chipDischargeFet', 'chipDischargeFetVal', state.dischargeFet, 'EIN', 'AUS', 'emerald');
-      setChip('chipBalancer', 'chipBalancerVal', state.balancing, 'AKTIV', 'Aus', 'sky');
-      setChip('chipHeater', 'chipHeaterVal', state.heating, 'HEIZT', 'Aus', 'amber');
+      // Status-Chips: Laden & Entladen leuchten NUR bei echtem Stromfluss
+      const isChargingNow = isOnline && state.current > 0.05;
+      const isDischargingNow = isOnline && state.current < -0.05;
+
+      setChip('chipChargeFet', 'chipChargeFetVal', isChargingNow, 'EIN', 'Aus', 'emerald');
+      setChip('chipDischargeFet', 'chipDischargeFetVal', isDischargingNow, 'EIN', 'Aus', 'amber');
+      setChip('chipBalancer', 'chipBalancerVal', isOnline && state.balancing, 'AKTIV', 'Aus', 'sky');
+      setChip('chipHeater', 'chipHeaterVal', isOnline && state.heating, 'HEIZT', 'Aus', 'amber');
+
+      // Heute-Mini-Karte auf Dashboard aktualisieren
+      const store = getActiveStatsStore();
+      const todayEntry = store[getLocalDateKey()] || { chargeWh: 0, dischargeWh: 0 };
+      document.getElementById('dashTodayChargeWh').textContent = fmtEnergy(todayEntry.chargeWh);
+      document.getElementById('dashTodayDischargeWh').textContent = fmtEnergy(todayEntry.dischargeWh);
     }
 
     function setChip(boxId, valId, active, onText, offText, color) {
       const box = document.getElementById(boxId);
       const val = document.getElementById(valId);
       val.textContent = active ? onText : offText;
-      if (active) {
-        box.className = `rounded-xl py-2 px-1.5 text-center bg-${color}-500/15 border border-${color}-500/35`;
-        val.className = `text-[11px] font-bold text-${color}-400 mt-0.5`;
+
+      const styles = {
+        emerald: { box: 'bg-emerald-500/15 border-emerald-500/40', val: 'text-emerald-400' },
+        amber:   { box: 'bg-amber-500/15 border-amber-500/40',     val: 'text-amber-400' },
+        sky:     { box: 'bg-sky-500/15 border-sky-500/40',         val: 'text-sky-400' }
+      };
+
+      if (active && styles[color]) {
+        box.className = `rounded-xl py-2 px-1.5 text-center border ${styles[color].box}`;
+        val.className = `text-[11px] font-bold mt-0.5 ${styles[color].val}`;
       } else {
         box.className = 'rounded-xl py-2 px-1.5 text-center bg-slate-900/80 border border-slate-800';
         val.className = 'text-[11px] font-bold text-slate-400 mt-0.5';
@@ -1642,46 +2130,48 @@
       const maxV = valid.length ? Math.max(...valid) : null;
       const deltaMv = (minV !== null && maxV !== null) ? Math.round((maxV - minV) * 1000) : null;
       const sumV = valid.length ? valid.reduce((a, b) => a + b, 0) : null;
+      const avgV = sumV !== null ? sumV / valid.length : null;
 
       document.getElementById('cellMinVal').textContent = minV !== null ? `${fmtDE(minV, 3)} V` : '-- V';
       document.getElementById('cellMaxVal').textContent = maxV !== null ? `${fmtDE(maxV, 3)} V` : '-- V';
       document.getElementById('cellDeltaVal').textContent = deltaMv !== null ? `${deltaMv} mV` : '-- mV';
-      document.getElementById('cellSumVal').textContent = sumV !== null ? `${fmtDE(sumV, 3)} V` : '-- V';
+      document.getElementById('cellSumVal').textContent = sumV !== null ? `${fmtDE(sumV, 3)} V (Ø ${fmtDE(avgV, 3)} V)` : '-- V';
 
       const deltaBadge = document.getElementById('deltaBadge');
       if (deltaMv === null) {
         deltaBadge.textContent = 'Δ -- mV';
       } else if (deltaMv <= 15) {
         deltaBadge.textContent = `Δ ${deltaMv} mV • Top`;
-        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0';
       } else if (deltaMv <= 40) {
         deltaBadge.textContent = `Δ ${deltaMv} mV • Ok`;
-        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0';
       } else {
         deltaBadge.textContent = `Δ ${deltaMv} mV • Prüfen`;
-        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+        deltaBadge.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 shrink-0';
       }
 
       container.innerHTML = '';
       for (let i = 0; i < 4; i++) {
         const v = state.cells[i];
-        // Füllbalken skaliert auf LiFePO4 Arbeitsbereich 2,80 V – 3,65 V
         const pct = v !== null ? Math.max(4, Math.min(100, ((v - 2.80) / (3.65 - 2.80)) * 100)) : 0;
         const isMax = v !== null && maxV !== null && v === maxV && deltaMv > 2;
         const isMin = v !== null && minV !== null && v === minV && deltaMv > 2;
+        const isBal = ((state.balancingMask >> i) & 1) !== 0;
 
-        const barColor = isMax ? 'bg-amber-400' : (isMin ? 'bg-sky-400' : 'bg-emerald-400');
-        const tag = isMax ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">MAX</span>'
-                  : isMin ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">MIN</span>'
-                  : '';
+        const barColor = isBal ? 'bg-sky-400' : (isMax ? 'bg-amber-400' : (isMin ? 'bg-sky-400' : 'bg-emerald-400'));
+        const tags = [];
+        if (isMax) tags.push('<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">MAX</span>');
+        if (isMin) tags.push('<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">MIN</span>');
+        if (isBal) tags.push('<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/40 font-bold">BAL</span>');
 
         const row = document.createElement('div');
         row.className = 'rounded-2xl bg-obsidian/70 border border-slate-800 p-3';
         row.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <span class="text-xs font-bold text-slate-200">Zelle ${i + 1}</span>
-              ${tag}
+              ${tags.join('')}
             </div>
             <span class="text-sm font-extrabold font-mono text-white">${v !== null ? fmtDE(v, 3) + ' V' : '-- V'}</span>
           </div>
@@ -1691,14 +2181,69 @@
         `;
         container.appendChild(row);
       }
+
+      // 4 Temperatursensoren aktualisieren
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`tempS${i + 1}`);
+        const t = state.tempSensors[i];
+        el.textContent = t !== null ? `${fmtDE(t, 1)} °C` : '-- °C';
+      }
+      const validT = state.tempSensors.filter(v => v !== null);
+      if (validT.length >= 2) {
+        const spread = Math.max(...validT) - Math.min(...validT);
+        document.getElementById('tempSpreadBadge').textContent = `Δ ${fmtDE(spread, 1)} °C`;
+      } else {
+        document.getElementById('tempSpreadBadge').textContent = 'Δ -- °C';
+      }
+
+      // Erweiterte BMS-Parameter
+      const remWh = state.remainingAh !== null ? state.remainingAh * BATTERY_SPEC.nominalVoltage : null;
+      document.getElementById('bmsRemCapVal').textContent = state.remainingAh !== null
+        ? `${fmtDE(state.remainingAh, 1)} Ah (${fmtDE(remWh, 0)} Wh)` : '-- Ah';
+      document.getElementById('bmsFullCapVal').textContent = state.fullAh !== null
+        ? `${fmtDE(state.fullAh, 1)} Ah (${fmtDE(state.fullAh * BATTERY_SPEC.nominalVoltage, 0)} Wh)` : '-- Ah';
+      document.getElementById('bmsDesignCapVal').textContent = `${fmtDE(state.nominalAh, 1)} Ah (${fmtDE(state.nominalAh * BATTERY_SPEC.nominalVoltage, 0)} Wh)`;
+
+      if (state.fullAh !== null && state.nominalAh > 0) {
+        const soh = Math.round((state.fullAh / state.nominalAh) * 100);
+        document.getElementById('bmsSohVal').textContent = `${soh} % (${soh >= 100 ? 'Neuwertig' : soh >= 85 ? 'Sehr gut' : 'Gut'})`;
+      } else {
+        document.getElementById('bmsSohVal').textContent = '-- %';
+      }
+
+      document.getElementById('bmsSplitCurrVal').textContent = `${fmtDE(state.chargeCurrent, 2)} A / ${fmtDE(state.dischargeCurrent, 2)} A`;
+      document.getElementById('bmsRawRuntimeVal').textContent = state.bmsRuntimeMin ? formatRuntimeMinutes(state.bmsRuntimeMin) : '--';
+
+      if (state.bmsStatusByte !== null) {
+        const hexSt = '0x' + state.bmsStatusByte.toString(16).toUpperCase().padStart(2, '0');
+        const chgTxt = state.chargeFetEnabled ? 'Laden Frei' : 'Laden Gesp.';
+        const disTxt = state.dischargeFetEnabled ? 'Entl. Frei' : 'Entl. Gesp.';
+        document.getElementById('bmsFetDetailVal').textContent = `${chgTxt} • ${disTxt} (${hexSt})`;
+      } else {
+        document.getElementById('bmsFetDetailVal').textContent = '--';
+      }
+
+      const faults = decodeEJFaults(state.bmsFaults);
+      const faultEl = document.getElementById('bmsFaultDetailVal');
+      const alarmBadge = document.getElementById('bmsAlarmBadge');
+      faultEl.textContent = faults.join(', ');
+      if (state.bmsFaults === 0) {
+        faultEl.className = 'font-semibold text-emerald-400 text-right';
+        alarmBadge.textContent = 'Alles OK';
+        alarmBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else {
+        faultEl.className = 'font-semibold text-rose-400 text-right';
+        alarmBadge.textContent = 'Warnung!';
+        alarmBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+
+      document.getElementById('sessionPeaksVal').textContent =
+        `+${fmtDE(state.sessionPeakChargeW, 0)} W / -${fmtDE(state.sessionPeakDischargeW, 0)} W`;
     }
 
     function renderMeter() {
       const m = state.meter;
       const netWh = m.tripChargeWh - m.tripDischargeWh;
-
-      document.getElementById('miniChargeWh').textContent = `${fmtDE(m.tripChargeWh, 1)} Wh`;
-      document.getElementById('miniDischargeWh').textContent = `${fmtDE(m.tripDischargeWh, 1)} Wh`;
 
       document.getElementById('tripChargeWh').textContent = `${fmtDE(m.tripChargeWh, 1)} Wh`;
       document.getElementById('tripChargeAh').textContent = `${fmtDE(m.tripChargeAh, 2)} Ah`;
@@ -1707,7 +2252,7 @@
 
       const netEl = document.getElementById('tripNetWh');
       netEl.textContent = `${netWh >= 0 ? '+' : ''}${fmtDE(netWh, 1)} Wh`;
-      netEl.className = `text-sm font-bold ${netWh > 0.1 ? 'text-emerald-400' : (netWh < -0.1 ? 'text-amber-400' : 'text-white')}`;
+      netEl.className = `text-sm font-bold truncate ${netWh > 0.1 ? 'text-emerald-400' : (netWh < -0.1 ? 'text-amber-400' : 'text-white')}`;
       document.getElementById('tripDuration').textContent = formatDuration(m.tripSeconds);
 
       document.getElementById('totalChargeDisplay').textContent = `${fmtDE(m.totalChargeWh, 1)} Wh`;
@@ -1715,17 +2260,309 @@
       document.getElementById('totalDischargeDisplay').textContent = `${fmtDE(m.totalDischargeWh, 1)} Wh`;
       document.getElementById('totalDischargeKwh').textContent = `${fmtDE(m.totalDischargeWh / 1000, 3)} kWh`;
 
-      // Lebenszeit aus Zyklen
       const cyc = state.cycles || 0;
       const lifeKwh = (cyc * BATTERY_SPEC.nominalEnergyWh) / 1000;
       const remainPct = Math.max(0, Math.round((1 - cyc / BATTERY_SPEC.expectedLifespanCycles) * 100));
-      document.getElementById('lifetimeCyclesBadge').textContent = `${cyc} Zyklen`;
-      document.getElementById('lifetimeKwhVal').textContent = `~ ${fmtDE(lifeKwh, 1)} kWh`;
-      document.getElementById('lifetimeRemainVal').textContent = `~ ${remainPct} % (bei 3000 Zyklen)`;
+      document.getElementById('lifetimeCyclesBadge').textContent = cyc ? `${cyc} Zyklen` : '-- Zyklen';
+      document.getElementById('lifetimeKwhVal').textContent = cyc ? `~ ${fmtDE(lifeKwh, 1)} kWh` : '-- kWh';
+      document.getElementById('lifetimeRemainVal').textContent = cyc ? `~ ${remainPct} % (3000 Zyklen)` : '--';
     }
 
     // -----------------------------------------------------------------------
-    // 11. RESPONSIVES LIVE-DIAGRAMM (Canvas mit Retina/DPR-Unterstützung)
+    // 11. STATISTIK-ENGINE (WOCHE Mo–So, MONAT 1–31, JAHR Jan–Dez)
+    // -----------------------------------------------------------------------
+    function setStatsView(view) {
+      state.statsView = view;
+      state.statsOffset = 0;
+
+      const map = { week: 'statsBtnWeek', month: 'statsBtnMonth', year: 'statsBtnYear' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (k === view) {
+          el.className = 'py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition';
+        } else {
+          el.className = 'py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+        }
+      });
+      renderStats();
+    }
+
+    function shiftStatsPeriod(delta) {
+      state.statsOffset += delta;
+      if (state.statsOffset > 0) state.statsOffset = 0; // Nicht in die Zukunft blättern
+      renderStats();
+    }
+
+    function resetStatsPeriod() {
+      state.statsOffset = 0;
+      renderStats();
+    }
+
+    // ISO-Kalenderwoche berechnen
+    function getISOWeekNumber(date) {
+      const tmp = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = tmp.getUTCDay() || 7;
+      tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+      return Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function getStatsDataset() {
+      const store = getActiveStatsStore();
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const items = [];
+      let title = '';
+      let sub = '';
+      let tableTitle = '';
+
+      if (state.statsView === 'week') {
+        // Montag dieser Woche (plus statsOffset * 7 Tage)
+        const dayOfWeek = (now.getDay() + 6) % 7; // Mo = 0 ... So = 6
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek + state.statsOffset * 7);
+        const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+        const kw = getISOWeekNumber(monday);
+
+        title = state.statsOffset === 0 ? `Diese Woche (KW ${kw})` : `Kalenderwoche ${kw} (${monday.getFullYear()})`;
+        sub = `${monday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })} – ${sunday.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
+        tableTitle = 'Wochenübersicht (Mo – So)';
+
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+          const key = getLocalDateKey(d);
+          const rec = store[key] || { chargeWh: 0, dischargeWh: 0 };
+          items.push({
+            shortLabel: WEEKDAYS_SHORT[i],
+            fullLabel: `${WEEKDAYS_FULL[i]}, ${d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}`,
+            chargeWh: rec.chargeWh || 0,
+            dischargeWh: rec.dischargeWh || 0,
+            isCurrent: key === todayKey
+          });
+        }
+      } else if (state.statsView === 'month') {
+        const ref = new Date(now.getFullYear(), now.getMonth() + state.statsOffset, 1);
+        const year = ref.getFullYear();
+        const month = ref.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        title = `${MONTHS_FULL[month]} ${year}`;
+        sub = `${daysInMonth} Tage im Monat`;
+        tableTitle = `Tage im ${MONTHS_FULL[month]}`;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(year, month, day);
+          const key = getLocalDateKey(d);
+          const rec = store[key] || { chargeWh: 0, dischargeWh: 0 };
+          const wd = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
+          items.push({
+            shortLabel: String(day),
+            fullLabel: `${wd}, ${String(day).padStart(2, '0')}.${String(month + 1).padStart(2, '0')}.${year}`,
+            chargeWh: rec.chargeWh || 0,
+            dischargeWh: rec.dischargeWh || 0,
+            isCurrent: key === todayKey
+          });
+        }
+      } else {
+        // Jahresübersicht (Jan – Dez)
+        const year = now.getFullYear() + state.statsOffset;
+        title = `Jahresübersicht ${year}`;
+        sub = `Alle 12 Monate im Vergleich`;
+        tableTitle = `Monate in ${year}`;
+
+        for (let m = 0; m < 12; m++) {
+          const prefix = `${year}-${String(m + 1).padStart(2, '0')}-`;
+          let cSum = 0;
+          let dSum = 0;
+          Object.entries(store).forEach(([k, v]) => {
+            if (k.startsWith(prefix)) {
+              cSum += v.chargeWh || 0;
+              dSum += v.dischargeWh || 0;
+            }
+          });
+          items.push({
+            shortLabel: MONTHS_SHORT[m],
+            fullLabel: `${MONTHS_FULL[m]} ${year}`,
+            chargeWh: cSum,
+            dischargeWh: dSum,
+            isCurrent: year === now.getFullYear() && m === now.getMonth()
+          });
+        }
+      }
+
+      return { items, title, sub, tableTitle };
+    }
+
+    function renderStats() {
+      document.getElementById('statsDemoHint').classList.toggle('hidden', !state.demoMode);
+
+      const { items, title, sub, tableTitle } = getStatsDataset();
+      document.getElementById('statsPeriodTitle').textContent = title;
+      document.getElementById('statsPeriodSub').textContent = sub;
+      document.getElementById('statsTableTitle').textContent = tableTitle;
+
+      const totalC = items.reduce((a, x) => a + x.chargeWh, 0);
+      const totalD = items.reduce((a, x) => a + x.dischargeWh, 0);
+      const net = totalC - totalD;
+
+      document.getElementById('statsSumCharge').textContent = fmtEnergy(totalC);
+      document.getElementById('statsSumDischarge').textContent = fmtEnergy(totalD);
+
+      const netEl = document.getElementById('statsSumNet');
+      netEl.textContent = `${net >= 0 ? '+' : ''}${fmtEnergy(net)}`;
+      netEl.className = `text-sm font-extrabold mt-0.5 ${net > 0.5 ? 'text-emerald-400' : (net < -0.5 ? 'text-amber-400' : 'text-white')}`;
+
+      const activeUnits = Math.max(1, items.filter(x => x.chargeWh > 0 || x.dischargeWh > 0).length);
+      const avgUnitLabel = state.statsView === 'year' ? 'Monat' : 'Tag';
+      document.getElementById('statsAvgBadge').textContent = `Ø ${fmtEnergy(totalD / activeUnits)} / ${avgUnitLabel}`;
+
+      // Balkendiagramm zeichnen
+      drawStatsChart(items);
+
+      // Detail-Liste rendern
+      const list = document.getElementById('statsListContainer');
+      list.innerHTML = '';
+
+      const maxRowWh = Math.max(50, ...items.map(x => Math.max(x.chargeWh, x.dischargeWh)));
+      // Bei Monat nur Tage mit Daten + heutigen Tag oben/sichtbar, außer es gibt gar keine Daten
+      let displayItems = items;
+      if (state.statsView === 'month') {
+        const nonEmpty = items.filter(x => x.chargeWh > 0 || x.dischargeWh > 0 || x.isCurrent);
+        if (nonEmpty.length > 0) displayItems = nonEmpty.slice().reverse();
+        else displayItems = items.slice(0, 7);
+      }
+
+      displayItems.forEach(item => {
+        const cPct = Math.min(100, (item.chargeWh / maxRowWh) * 100);
+        const dPct = Math.min(100, (item.dischargeWh / maxRowWh) * 100);
+        const row = document.createElement('div');
+        row.className = `rounded-xl p-2.5 border ${item.isCurrent ? 'bg-emerald-950/25 border-emerald-500/35' : 'bg-obsidian/65 border-slate-800/80'}`;
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold ${item.isCurrent ? 'text-emerald-300' : 'text-slate-200'}">
+              ${item.fullLabel} ${item.isCurrent ? '•' : ''}
+            </span>
+            <div class="flex items-center gap-2.5 text-[11px] font-bold">
+              <span class="text-emerald-400">↓ ${fmtEnergy(item.chargeWh)}</span>
+              <span class="text-amber-400">↑ ${fmtEnergy(item.dischargeWh)}</span>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: ${cPct}%"></div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-400 rounded-full" style="width: ${dPct}%"></div>
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function drawStatsChart(items) {
+      const canvas = document.getElementById('statsChart');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.fillStyle = '#090e15';
+      ctx.fillRect(0, 0, w, h);
+
+      const padTop = 18;
+      const padBottom = 24;
+      const padLeft = 36;
+      const padRight = 8;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      const rawMax = Math.max(10, ...items.map(x => Math.max(x.chargeWh, x.dischargeWh)));
+      const useKwh = rawMax >= 1500;
+      document.getElementById('statsUnitHint').textContent = useKwh ? 'in kWh' : 'in Wh';
+
+      // Schöne Y-Achsen-Obergrenze
+      const niceMax = rawMax <= 50 ? 50 : Math.ceil((rawMax * 1.15) / (useKwh ? 500 : 50)) * (useKwh ? 500 : 50);
+
+      // Horizontale Hilfslinien (0%, 50%, 100%)
+      ctx.font = '10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      [0, 0.5, 1].forEach(frac => {
+        const y = padTop + plotH * (1 - frac);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+
+        const val = niceMax * frac;
+        const label = useKwh ? `${(val / 1000).toFixed(1)}` : `${Math.round(val)}`;
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(label, padLeft - 5, y + 3);
+      });
+
+      const n = items.length;
+      const groupW = plotW / n;
+      const barGap = n > 15 ? 0.5 : 2;
+      const barW = Math.max(2, Math.min(14, (groupW * 0.72 - barGap) / 2));
+
+      items.forEach((item, i) => {
+        const centerX = padLeft + i * groupW + groupW / 2;
+
+        // Aktuellen Tag/Monat leicht hervorheben
+        if (item.isCurrent) {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+          ctx.fillRect(padLeft + i * groupW + 1, padTop, groupW - 2, plotH);
+        }
+
+        const cH = (item.chargeWh / niceMax) * plotH;
+        const dH = (item.dischargeWh / niceMax) * plotH;
+
+        // Balken Geladen (Grün)
+        if (cH > 0.5) {
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.roundRect(centerX - barW - barGap / 2, padTop + plotH - cH, barW, cH, [3, 3, 0, 0]);
+          ctx.fill();
+        }
+
+        // Balken Verbraucht (Gelb/Amber)
+        if (dH > 0.5) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.roundRect(centerX + barGap / 2, padTop + plotH - dH, barW, dH, [3, 3, 0, 0]);
+          ctx.fill();
+        }
+
+        // X-Achsen-Beschriftung (bei 31 Tagen nur jeden 5. Tag + 1. & letzten anzeigen)
+        const showLabel = n <= 12 || i === 0 || i === n - 1 || ((i + 1) % 5 === 0);
+        if (showLabel) {
+          ctx.fillStyle = item.isCurrent ? '#34d399' : '#94a3b8';
+          ctx.font = item.isCurrent ? 'bold 10px Inter, sans-serif' : '10px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(item.shortLabel, centerX, h - 7);
+        }
+      });
+
+      // Hinweis falls noch alles 0 ist
+      if (items.every(x => x.chargeWh === 0 && x.dischargeWh === 0)) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Noch keine Messdaten in diesem Zeitraum (teste "Demo" oben!)', padLeft + plotW / 2, padTop + plotH / 2);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. LIVE-DIAGRAMM (DASHBOARD)
     // -----------------------------------------------------------------------
     function drawChart() {
       const canvas = document.getElementById('powerChart');
@@ -1742,14 +2579,12 @@
       const w = rect.width;
       const h = rect.height;
 
-      // Hintergrund
       ctx.fillStyle = '#090e15';
       ctx.fillRect(0, 0, w, h);
 
       const data = state.powerHistory;
       const midY = h / 2;
 
-      // Nulllinie (0 W)
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
@@ -1770,14 +2605,12 @@
       const maxAbs = Math.max(50, ...data.map(v => Math.abs(v))) * 1.15;
       const stepX = w / (Math.max(data.length - 1, 1));
 
-      // Kurve zeichnen
       ctx.lineWidth = 2.4;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
 
       const lastVal = data[data.length - 1];
-      const strokeColor = lastVal > 1 ? '#10b981' : (lastVal < -1 ? '#f59e0b' : '#38bdf8');
-      ctx.strokeStyle = strokeColor;
+      ctx.strokeStyle = lastVal > 1 ? '#10b981' : (lastVal < -1 ? '#f59e0b' : '#38bdf8');
 
       ctx.beginPath();
       data.forEach((val, idx) => {
@@ -1788,14 +2621,12 @@
       });
       ctx.stroke();
 
-      // Sanfte Flächenfüllung zur Nulllinie
       ctx.lineTo((data.length - 1) * stepX, midY);
       ctx.lineTo(0, midY);
       ctx.closePath();
       ctx.fillStyle = lastVal > 1 ? 'rgba(16, 185, 129, 0.14)' : (lastVal < -1 ? 'rgba(245, 158, 11, 0.14)' : 'rgba(56, 189, 248, 0.12)');
       ctx.fill();
 
-      // Beschriftung oben/unten
       ctx.fillStyle = '#94a3b8';
       ctx.font = '10px Inter, sans-serif';
       ctx.textAlign = 'left';
@@ -1803,9 +2634,13 @@
       ctx.fillText(`-${Math.round(maxAbs)} W`, 8, h - 6);
     }
 
-    // Initialisierung beim Laden & bei Größenänderung
-    window.addEventListener('resize', drawChart);
+    // Initialisierung
+    window.addEventListener('resize', () => {
+      drawChart();
+      renderStats();
+    });
     window.addEventListener('load', () => {
+      document.getElementById('manualDate').value = getLocalDateKey();
       updateConnectionUI();
       renderAll();
     });
